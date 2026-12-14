@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+{% include "partials/page_header.html" with back=list_url %}
+<form method="post" class="card" novalidate>{% csrf_token %}
+  <div class="card-body">
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <h2 class="h6 fw-bold mb-3"><i class="bi bi-info-circle me-1"></i>{% translate "Project" %}</h2>
+    <div class="row g-3 mb-4">
+      {% field form.season col="col-md-6" %}{% field form.category col="col-md-6" %}
+      {% field form.name_ar col="col-md-6" %}{% field form.name_en col="col-md-6" %}
+      {% field form.location_ar col="col-md-6" %}{% field form.location_en col="col-md-6" %}
+      {% field form.start_date col="col-6 col-md-4" %}{% field form.end_date col="col-6 col-md-4" %}{% field form.status col="col-md-4" %}
+    </div>
+    <h2 class="h6 fw-bold mb-1"><i class="bi bi-people me-1"></i>{% translate "Fixed staffing" %}</h2>
+    <p class="small text-muted-ops mb-3">{% translate "These numbers stay the same for the whole project." %}</p>
+    <div class="row g-3 mb-4">
+      {% field form.managers_count col="col-6 col-md-3" %}{% field form.supervisors_count col="col-6 col-md-3" %}
+      {% field form.organizers_count col="col-6 col-md-3" %}{% field form.scanners_count col="col-6 col-md-3" %}
+    </div>
+    <h2 class="h6 fw-bold mb-3"><i class="bi bi-clock me-1"></i>{% translate "Daily schedule" %}</h2>
+    <div class="row g-3 mb-4">
+      {% field form.gates_open_time col="col-6 col-md-3" %}{% field form.gates_close_time col="col-6 col-md-3" %}
+      {% field form.staff_in_time col="col-6 col-md-3" %}{% field form.staff_out_time col="col-6 col-md-3" %}
+    </div>
+    <div class="row g-3">{% field form.notes %}</div>
+  </div>
+  <div class="sticky-actions d-flex gap-2 justify-content-end">
+    <a href="{{ list_url }}" class="btn btn-soft">{% translate "Cancel" %}</a>
+    <button class="btn btn-primary px-4"><i class="bi bi-check2 me-1"></i>{% translate "Save" %}</button>
+  </div>
+</form>
+{% endblock %}

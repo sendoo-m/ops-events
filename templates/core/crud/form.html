@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+{% include "partials/page_header.html" with back=list_url %}
+<form method="post" enctype="multipart/form-data" class="card" novalidate>
+  {% csrf_token %}
+  <div class="card-body">
+    <div class="row g-3">{% form_fields form %}</div>
+  </div>
+  <div class="sticky-actions d-flex gap-2 justify-content-end">
+    {% if list_url %}<a href="{{ list_url }}" class="btn btn-soft">{% translate "Cancel" %}</a>{% endif %}
+    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check2 me-1"></i>{% translate "Save" %}</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "core/crud/list.html" %}
+{% block subtitle %}<p class="page-subtitle">{% translate "Recurring problems with a ready-made suggested solution, grouped by issue type." %}</p>{% endblock %}
+{% block actions %}{% if perms.issues.view_issuetype %}<a href="{% url 'issues:type_list' %}" class="btn btn-soft"><i class="bi bi-collection me-1"></i>{% translate "Issue types" %}</a>{% endif %}{% endblock %}

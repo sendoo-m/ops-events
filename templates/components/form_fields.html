@@ -1,0 +1,12 @@
+{% load ops %}
+{% if form.non_field_errors %}
+  <div class="col-12"><div class="alert alert-danger mb-0">{% for e in form.non_field_errors %}<div><i class="bi bi-exclamation-circle me-1"></i>{{ e }}</div>{% endfor %}</div></div>
+{% endif %}
+{% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+{% for f in form.visible_fields %}
+  {% if f.field.widget.input_type == "textarea" or f.field.widget.attrs.rows or f.name == "groups" %}
+    {% field f col="col-12" %}
+  {% else %}
+    {% field f col=col %}
+  {% endif %}
+{% endfor %}

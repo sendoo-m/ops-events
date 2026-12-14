@@ -1,0 +1,6 @@
+{% if category %}
+  {% if category.suggested_solution %}
+  <div class="solution-box"><div class="fw-600 mb-1" style="color:var(--ops-success)"><i class="bi bi-lightbulb me-1"></i>{% translate "Suggested solution" %}</div>{{ category.suggested_solution|linebreaksbr }}</div>
+  {% endif %}
+  <script>(function(){var s=document.querySelector("[name=severity]");if(s&&!s.dataset.touched){s.value="{{ category.default_severity|escapejs }}";}})();</script>
+{% endif %}

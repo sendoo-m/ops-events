@@ -1,0 +1,37 @@
+<aside class="app-sidebar" aria-label="{% translate 'Main navigation' %}">
+  <a class="brand" href="{% url 'dashboard:home' %}">
+    {% if site_settings.logo_light %}
+      <img src="{{ site_settings.logo_light.url }}" alt="{{ site_settings.site_name }}"
+           data-logo-light="{{ site_settings.logo_light.url }}"
+           data-logo-dark="{% if site_settings.logo_dark %}{{ site_settings.logo_dark.url }}{% endif %}">
+    {% else %}
+      <span class="brand-mark">{{ site_settings.site_name|slice:":1" }}</span>
+      <span>
+        <span class="brand-name d-block">{{ site_settings.site_name }}</span>
+        {% if site_settings.organization %}<span class="brand-sub">{{ site_settings.organization }}</span>{% endif %}
+      </span>
+    {% endif %}
+  </a>
+
+  {% if perms.operations.add_attendancereport or perms.issues.add_issue %}
+  <div class="px-3 pb-2 d-grid gap-2">
+    {% if perms.operations.add_attendancereport %}
+      <a href="{% url 'operations:report_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>{% translate "Record today's numbers" %}</a>
+    {% endif %}
+    {% if perms.issues.add_issue %}
+      <a href="{% url 'issues:issue_create' %}" class="btn btn-soft"><i class="bi bi-exclamation-octagon me-1"></i>{% translate "Log an issue" %}</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% for section in nav_sections %}
+    <nav class="nav-section">
+      <div class="nav-section-title">{{ section.title }}</div>
+      {% for item in section.items %}
+        <a class="nav-link-ops{% if item.active %} active{% endif %}" href="{{ item.href }}"{% if item.active %} aria-current="page"{% endif %}>
+          <i class="bi bi-{{ item.icon }}"></i><span>{{ item.label }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  {% endfor %}
+</aside>

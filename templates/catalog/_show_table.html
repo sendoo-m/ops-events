@@ -1,0 +1,19 @@
+{% load ops %}
+<div id="crud-table" class="card table-card">
+  {% if object_list %}
+  <div class="table-responsive"><table class="table table-hover align-middle table-stack">
+    <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Time" %}</th><th>{% translate "Show" %}</th><th>{% translate "Venue" %}</th><th>{% translate "Type" %}</th><th></th></tr></thead>
+    <tbody>{% for s in object_list %}<tr>
+      <td data-label="{% translate 'Date' %}" class="num">{{ s.date|date:"D j M" }}</td>
+      <td data-label="{% translate 'Time' %}" class="num">{{ s.start_time|time:"H:i" }}{% if s.end_time %}–{{ s.end_time|time:"H:i" }}{% endif %}</td>
+      <td data-label="{% translate 'Show' %}" class="fw-600">{{ s.title }}{% if s.is_cancelled %} <span class="badge text-bg-danger-soft">{% translate "Cancelled" %}</span>{% endif %}</td>
+      <td data-label="{% translate 'Venue' %}">{{ s.venue|default:"—" }}</td>
+      <td data-label="{% translate 'Type' %}">{% if s.effective_category %}<span class="cat-chip" style="--chip: {{ s.effective_category.color }}">{{ s.effective_category }}</span>{% endif %}</td>
+      <td class="text-end actions-cell text-nowrap">
+        {% if can_change %}<a class="btn btn-sm btn-soft" href="{% url 'catalog:show_update' project.pk s.pk %}"><i class="bi bi-pencil"></i></a>{% endif %}
+        {% if can_delete %}<a class="btn btn-sm btn-soft text-danger" href="{% url 'catalog:show_delete' project.pk s.pk %}"><i class="bi bi-trash"></i></a>{% endif %}
+      </td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% pagination page_obj %}
+  {% else %}{% translate "No shows" as t %}{% include "components/empty_state.html" with icon="ticket-perforated" title=t action_url=create_url action_label=_("Add show") %}{% endif %}
+</div>

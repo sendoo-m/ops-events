@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+<div class="page-header">
+  <div class="min-w-0"><a href="{% url 'issues:issue_list' %}" class="small text-muted-ops"><i class="bi bi-arrow-left flip-rtl me-1"></i>{% translate "Issues" %}</a>
+    <h1 class="page-title">{{ issue.display_title }}</h1>
+    <p class="page-subtitle"><i class="bi bi-{{ issue.category.issue_type.icon }} me-1" style="color:{{ issue.category.issue_type.color }}"></i>{{ issue.category.issue_type }} › {{ issue.category }} · {{ issue.project }}{% if issue.show %} · {{ issue.show.title }}{% endif %}</p></div>
+  <div class="d-flex gap-2">
+    <span class="badge text-bg-{{ issue.severity_color }}-soft fs-6">{{ issue.get_severity_display }}</span>
+    {% if perms.issues.change_issue %}<a href="{% url 'issues:issue_update' issue.pk %}" class="btn btn-soft btn-sm"><i class="bi bi-pencil"></i></a>{% endif %}
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card mb-3">
+      <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <div class="kpi-label">{% translate "Affected visitors" %}</div>
+          {% include "issues/_occurrence_counter.html" %}
+          <div class="small text-muted-ops mt-1">{% blocktranslate with n=with_visitor_data %}{{ n }} with documented visitor details{% endblocktranslate %}</div>
+        </div>
+        {% if occurrence_form %}
+        <button class="btn btn-primary btn-xl px-4" hx-post="{% url 'issues:occurrence_quick_add' issue.pk %}" hx-target="#occurrence-counter" hx-swap="outerHTML">
+          <i class="bi bi-plus-circle me-1"></i>{% translate "+1 — it happened again" %}</button>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if occurrence_form %}
+    <form method="post" action="{% url 'issues:occurrence_add' issue.pk %}" class="card mb-3" id="add-occurrence">{% csrf_token %}
+      <div class="card-header"><i class="bi bi-person-plus me-1"></i>{% translate "Add visitor(s) with details" %}</div>
+      <div class="card-body"><div class="row g-3">
+        {% field occurrence_form.visitor_name col="col-md-6" %}{% field occurrence_form.booking_reference col="col-md-6" %}
+        {% field occurrence_form.visitor_email col="col-md-6" %}{% field occurrence_form.visitor_phone col="col-md-6" %}
+        {% field occurrence_form.notes col="col-md-8" %}{% field occurrence_form.count col="col-md-4" %}
+      </div></div>
+      <div class="sticky-actions text-end"><button class="btn btn-primary">{% translate "Add" %}</button></div>
+    </form>
+    {% endif %}
+
+    <div class="card table-card" id="occurrences">
+      <div class="card-header d-flex justify-content-between">{% translate "Occurrences" %} <span class="badge text-bg-secondary-soft">{{ occurrence_count }}</span></div>
+      {% if occurrences %}
+      <div class="table-responsive"><table class="table table-sm align-middle table-stack">
+        <thead><tr><th>{% translate "Time" %}</th><th>{% translate "Visitor" %}</th><th>{% translate "Booking no." %}</th><th>{% translate "Notes" %}</th><th>{% translate "Recorded by" %}</th><th></th></tr></thead>
+        <tbody>{% for o in occurrences %}<tr>
+          <td data-label="{% translate 'Time' %}" class="num text-nowrap">{{ o.occurred_at|date:"j M H:i" }}</td>
+          <td data-label="{% translate 'Visitor' %}">{% if can_see_pii %}{% if o.visitor_name or o.visitor_email or o.visitor_phone %}<div class="fw-600">{{ o.visitor_name|default:"—" }}</div><div class="small text-muted-ops">{{ o.visitor_email }}{% if o.visitor_email and o.visitor_phone %} · {% endif %}{% if o.visitor_phone %}<a href="tel:{{ o.visitor_phone }}">{{ o.visitor_phone }}</a>{% endif %}</div>{% else %}<span class="text-muted-ops">—</span>{% endif %}{% else %}{% if o.has_visitor_data %}<span class="text-muted-ops"><i class="bi bi-eye-slash me-1"></i>{% translate "Hidden" %}</span>{% else %}—{% endif %}{% endif %}</td>
+          <td data-label="{% translate 'Booking no.' %}" class="num">{% if can_see_pii %}{{ o.booking_reference|default:"—" }}{% else %}—{% endif %}</td>
+          <td data-label="{% translate 'Notes' %}" class="small">{{ o.notes|default:"" }}</td>
+          <td data-label="{% translate 'Recorded by' %}" class="small">{{ o.recorded_by }}</td>
+          <td class="text-end actions-cell">{% if perms.issues.delete_issueoccurrence %}<form method="post" action="{% url 'issues:occurrence_delete' issue.pk o.pk %}">{% csrf_token %}<button class="btn btn-sm btn-soft text-danger" data-confirm="{% translate 'Remove this occurrence?' %}"><i class="bi bi-x-lg"></i></button></form>{% endif %}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% if occurrence_count > 200 %}<div class="pager-bar">{% translate "Showing the latest 200. Export to Excel for the full list." %}</div>{% endif %}
+      {% else %}{% translate "No occurrences" as t %}{% include "components/empty_state.html" with icon="people" title=t %}{% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    {% if issue.category.suggested_solution %}
+    <div class="solution-box mb-3"><div class="fw-600 mb-1" style="color:var(--ops-success)"><i class="bi bi-lightbulb me-1"></i>{% translate "Suggested solution" %}</div>{{ issue.category.suggested_solution|linebreaksbr }}</div>
+    {% endif %}
+    <div class="card mb-3"><div class="card-body">
+      <div class="stat-line"><span>{% translate "Status" %}</span><span class="fw-600">{{ issue.get_status_display }}</span></div>
+      <div class="stat-line"><span>{% translate "First occurred" %}</span><span>{{ issue.occurred_at|date:"SHORT_DATETIME_FORMAT" }}</span></div>
+      <div class="stat-line"><span>{% translate "Reported by" %}</span><span>{{ issue.reported_by }}</span></div>
+      <div class="stat-line"><span>{% translate "Assigned to" %}</span><span>{{ issue.assigned_to|default:"—" }}</span></div>
+      {% if issue.resolved_at %}<div class="stat-line"><span>{% translate "Resolved" %}</span><span>{{ issue.resolved_at|date:"SHORT_DATETIME_FORMAT" }} · {{ issue.resolution_minutes }} {% translate "min" %}</span></div>{% endif %}
+      {% if issue.description %}<div class="pt-2 small">{{ issue.description|linebreaksbr }}</div>{% endif %}
+      {% if issue.attachment %}<a href="{{ issue.attachment.url }}" target="_blank" rel="noopener"><img src="{{ issue.attachment.url }}" class="img-fluid rounded-ops mt-2" alt="{% translate 'Photo' %}"></a>{% endif %}
+      {% if issue.resolution %}<div class="pt-2"><div class="small text-muted-ops">{% translate "Resolution" %}</div>{{ issue.resolution|linebreaksbr }}</div>{% endif %}
+    </div></div>
+    {% if status_form %}
+    <form method="post" action="{% url 'issues:issue_status' issue.pk %}" class="card">{% csrf_token %}
+      <div class="card-header">{% translate "Update status" %}</div>
+      <div class="card-body"><div class="row g-3">{% field status_form.status %}{% field status_form.severity %}{% field status_form.assigned_to %}{% field status_form.resolution %}</div></div>
+      <div class="sticky-actions d-grid"><button class="btn btn-primary">{% translate "Update" %}</button></div>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

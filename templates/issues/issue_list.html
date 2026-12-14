@@ -1,0 +1,7 @@
+{% extends "core/crud/list.html" %}
+{% block subtitle %}<p class="page-subtitle">{% translate "Every problem logged on site, with how many visitors it affected." %}</p>{% endblock %}
+{% block actions %}
+  {% if perms.issues.view_issuecategory %}<a href="{% url 'issues:category_list' %}" class="btn btn-soft"><i class="bi bi-tags me-1"></i>{% translate "Categories" %}</a>{% endif %}
+  {% if perms.issues.add_issue %}<a href="{% url 'issues:issue_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>{% translate "Log an issue" %}</a>{% endif %}
+{% endblock %}
+{% block create_button %}{% endblock %}

@@ -1,0 +1,27 @@
+{% load ops %}
+{% if filter %}
+<form class="filters" method="get" data-autosubmit
+      hx-get="{{ request.path }}" hx-target="#crud-table" hx-swap="outerHTML" hx-push-url="true"
+      hx-trigger="submit, input from:[name=q] delay:400ms">
+  <div class="row g-2 align-items-end">
+    {% for f in filter.form %}
+      {% if f.name == "q" %}
+        <div class="col-12 col-md">
+          <div class="search-input">
+            <i class="bi bi-search"></i>
+            <input type="search" name="q" value="{{ f.value|default:'' }}" class="form-control" placeholder="{{ search_placeholder }}" aria-label="{{ f.label }}">
+          </div>
+        </div>
+      {% else %}
+        <div class="col-6 col-md-auto" style="min-width: 160px">
+          <label class="form-label small mb-1" for="{{ f.id_for_label }}">{{ f.label }}</label>
+          {{ f }}
+        </div>
+      {% endif %}
+    {% endfor %}
+    <div class="col-auto">
+      <a href="{{ request.path }}" class="btn btn-soft" title="{% translate 'Clear filters' %}"><i class="bi bi-x-lg"></i></a>
+    </div>
+  </div>
+</form>
+{% endif %}

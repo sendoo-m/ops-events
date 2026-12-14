@@ -1,0 +1,51 @@
+{% load ops %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}<!doctype html>
+<html lang="{{ LANG }}" dir="{{ RTL|yesno:'rtl,ltr' }}" data-bs-theme="light" data-theme-choice="{{ theme }}"
+      data-theme-url="{% url 'core:set_theme' %}"
+      data-error-text="{% translate 'Something went wrong. Please try again.' %}"
+      data-forbidden-text="{% translate 'You do not have permission to do this.' %}"
+      data-offline-text="{% translate 'No connection. Check your internet and try again.' %}"
+      data-copied-text="{% translate 'Copied to clipboard' %}"
+      data-saved-text="{% translate 'Saved' %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="{{ site_settings.primary_color }}">
+  <title>{% block title %}{{ page_title|default:"" }}{% if page_title %} · {% endif %}{{ site_settings.site_name }}{% endblock %}</title>
+  <script>
+    (function () { var c = document.documentElement.dataset.themeChoice || "auto";
+      var dark = c === "dark" || (c === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-bs-theme", dark ? "dark" : "light"); })();
+  </script>
+  {% if site_settings.favicon %}<link rel="icon" href="{{ site_settings.favicon.url }}">{% endif %}
+  <link rel="stylesheet" href="{% if RTL %}{% static 'vendor/bootstrap/bootstrap.rtl.min.css' %}{% else %}{% static 'vendor/bootstrap/bootstrap.min.css' %}{% endif %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <style>:root { --ops-brand: {{ site_settings.primary_color }}; --ops-brand-rgb: {{ site_settings.primary_color|hex_rgb }}; }</style>
+  {% block head %}{% endblock %}
+</head>
+<body hx-headers='{"X-Requested-With": "XMLHttpRequest"}' {% block body_attrs %}{% endblock %}>
+{% block body %}
+  {% if request.user.is_hijacked %}{% include "partials/hijack_banner.html" %}{% endif %}
+  <div class="app-shell">
+    {% include "partials/sidebar.html" %}
+    <div class="sidebar-backdrop"></div>
+    <div class="app-main">
+      {% include "partials/topbar.html" %}
+      <main class="app-content" id="main">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% include "partials/bottom_nav.html" %}
+{% endblock %}
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div id="server-messages" hidden>{% for m in messages %}<span data-level="{{ m.level_tag|default:'info' }}">{{ m }}</span>{% endfor %}</div>
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/htmx.min.js' %}"></script>
+  <script defer src="{% static 'vendor/alpine.min.js' %}"></script>
+  {% block vendor_js %}{% endblock %}
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

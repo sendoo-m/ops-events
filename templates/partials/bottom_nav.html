@@ -1,0 +1,17 @@
+{% with p=request.path %}
+<nav class="bottom-nav d-lg-none" aria-label="{% translate 'Quick navigation' %}">
+  <a href="{% url 'dashboard:home' %}" class="{% if p == '/dashboard/' %}active{% endif %}"><i class="bi bi-speedometer2"></i>{% translate "Home" %}</a>
+  {% if perms.operations.view_attendancereport %}
+    <a href="{% url 'operations:report_list' %}" class="{% if '/operations/' in p %}active{% endif %}"><i class="bi bi-clipboard-data"></i>{% translate "Numbers" %}</a>
+  {% endif %}
+  {% if perms.operations.add_attendancereport %}
+    <a href="{% url 'operations:report_create' %}" class="fab" aria-label="{% translate "Record today's numbers" %}"><i class="bi bi-plus-lg"></i></a>
+  {% elif perms.issues.add_issue %}
+    <a href="{% url 'issues:issue_create' %}" class="fab" aria-label="{% translate 'Log an issue' %}"><i class="bi bi-plus-lg"></i></a>
+  {% endif %}
+  {% if perms.issues.view_issue %}
+    <a href="{% url 'issues:issue_list' %}" class="{% if '/issues/' in p %}active{% endif %}"><i class="bi bi-exclamation-octagon"></i>{% translate "Issues" %}</a>
+  {% endif %}
+  <a href="#" data-sidebar-toggle><i class="bi bi-grid"></i>{% translate "More" %}</a>
+</nav>
+{% endwith %}

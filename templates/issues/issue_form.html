@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-9 col-xl-8">
+{% include "partials/page_header.html" with back=list_url %}
+<form method="post" enctype="multipart/form-data" class="card" novalidate>{% csrf_token %}
+  <div class="card-body">
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="row g-3">
+      {% field form.project col="col-md-6" %}
+      <div class="col-md-6" id="issue-show-field">{% include "issues/_show_field.html" with shows=form.fields.show.queryset selected=form.show.value %}</div>
+
+      {% if not object %}
+      <div class="col-12">
+        <label class="form-label">{% translate "What happened?" %} <span class="text-danger">*</span></label>
+        <div x-data="{ type: '{{ issue_types.0.pk|default:'' }}' }">
+          <div class="d-flex gap-2 mb-2 issue-type-tabs">
+            {% for t in issue_types %}<button type="button" class="btn btn-soft" :class="type == '{{ t.pk }}' && 'btn-primary text-white'" @click="type = '{{ t.pk }}'"><i class="bi bi-{{ t.icon }} me-1"></i>{{ t.name }}</button>{% endfor %}
+          </div>
+          {% for t in issue_types %}
+          <div class="category-pick" x-show="type == '{{ t.pk }}'" {% if not forloop.first %}x-cloak{% endif %}>
+            {% for c in t.active_categories %}
+              <label><input class="form-check-input" type="radio" name="category" value="{{ c.pk }}" {% if form.category.value|stringformat:"s" == c.pk|stringformat:"s" %}checked{% endif %}
+                hx-get="{% url 'issues:category_hint' %}" hx-vals='{"category": "{{ c.pk }}"}' hx-target="#category-hint" hx-trigger="change">
+                <span>{{ c.name }}</span></label>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+        {% for e in form.category.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-12" id="category-hint">{% include "issues/_category_hint.html" with category=None %}</div>
+      {% else %}
+        {% field form.category col="col-md-6" %}
+      {% endif %}
+
+      {% field form.title col="col-md-8" placeholder=_("Optional — the category name is used if empty") %}
+      {% field form.severity col="col-md-4" onchange="this.dataset.touched=1" %}
+      {% field form.description %}
+      {% field form.occurred_at col="col-md-6" %}
+      {% field form.attachment col="col-md-6" accept="image/*" capture="environment" %}
+
+      {% if form.affected_count %}
+      <div class="col-12"><hr class="my-1"></div>
+      <div class="col-12"><h2 class="h6 fw-bold mb-0"><i class="bi bi-people me-1"></i>{% translate "Affected visitors" %}</h2>
+        <p class="small text-muted-ops mb-0">{% translate "Enter how many visitors had this problem. Add a visitor's details (optional) to document the case — you can keep adding more visitors from the issue page." %}</p></div>
+      {% field form.affected_count col="col-md-4" %}
+      {% field form.visitor_name col="col-md-4" %}{% field form.booking_reference col="col-md-4" %}
+      {% field form.visitor_email col="col-md-6" %}{% field form.visitor_phone col="col-md-6" %}
+      {% endif %}
+    </div>
+  </div>
+  <div class="sticky-actions d-flex gap-2 justify-content-end">
+    <a href="{{ list_url }}" class="btn btn-soft">{% translate "Cancel" %}</a>
+    <button class="btn btn-primary px-4 btn-lg"><i class="bi bi-check2 me-1"></i>{% if object %}{% translate "Save" %}{% else %}{% translate "Log issue" %}{% endif %}</button>
+  </div>
+</form>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelector("[name=project]")?.addEventListener("change", function () {
+    htmx.ajax("GET", "{% url 'issues:show_select' %}?project=" + encodeURIComponent(this.value), { target: "#issue-show-field", swap: "innerHTML" });
+  });
+</script>
+{% endblock %}

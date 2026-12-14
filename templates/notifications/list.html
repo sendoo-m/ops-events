@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">{{ page_title }}</h1></div>
+  <div class="d-flex gap-2">
+    <a href="?{% if not unread_only %}unread=1{% endif %}" class="btn btn-soft">{% if unread_only %}{% translate "Show all" %}{% else %}{% translate "Unread only" %}{% endif %}</a>
+    <form method="post" action="{% url 'notifications:mark_all_read' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-soft"><i class="bi bi-check2-all me-1"></i>{% translate "Mark all read" %}</button></form>
+  </div>
+</div>
+<div class="card">
+  {% if page_obj.object_list %}
+  <div class="list-group list-group-flush">{% for n in page_obj %}
+    <a href="{% url 'notifications:open' n.pk %}" class="list-group-item list-group-item-action d-flex gap-3 py-3{% if not n.is_read %} fw-600{% endif %}">
+      <span class="notif-icon tone-{{ n.level }}"><i class="bi bi-{{ n.icon }}"></i></span>
+      <span class="flex-grow-1 min-w-0"><span class="d-block">{{ n.title }}</span><span class="d-block small text-muted-ops fw-normal">{{ n.body }}</span></span>
+      <span class="small text-muted-ops fw-normal text-nowrap">{{ n.created_at|timesince }}</span>
+    </a>{% endfor %}</div>
+  {% pagination page_obj hx=False %}
+  {% else %}{% translate "No notifications" as t %}{% include "components/empty_state.html" with icon="bell-slash" title=t %}{% endif %}
+</div>
+{% endblock %}

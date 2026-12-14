@@ -1,0 +1,9 @@
+{% extends "auth_base.html" %}
+{% block auth_content %}
+<div class="text-center">
+  <div class="kpi-icon tone-danger mx-auto mb-3" style="width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem"><i class="bi bi-lock"></i></div>
+  <h2 class="h4 fw-bold">{% translate "Account temporarily locked" %}</h2>
+  <p class="text-muted-ops">{% translate "Too many failed sign-in attempts. Please wait 30 minutes and try again, or contact your administrator." %}</p>
+  <a href="{% url 'accounts:login' %}" class="btn btn-soft">{% translate "Back to sign in" %}</a>
+</div>
+{% endblock %}
