@@ -1,0 +1,8 @@
+{# Usage: {% include "partials/page_header.html" with title=... subtitle=... back=url %} + optional actions block via `actions` variable #}
+<div class="page-header">
+  <div class="min-w-0">
+    {% if back %}<a href="{{ back }}" class="small text-muted-ops d-inline-flex align-items-center gap-1 mb-1"><i class="bi bi-arrow-left flip-rtl"></i>{% translate "Back" %}</a>{% endif %}
+    <h1 class="page-title text-truncate">{% firstof title page_title %}</h1>
+    {% if subtitle %}<p class="page-subtitle">{{ subtitle }}</p>{% endif %}
+  </div>
+</div>

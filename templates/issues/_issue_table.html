@@ -1,0 +1,26 @@
+{% load ops %}
+<div id="crud-table">
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Issues" %}</div><div class="kpi-value">{{ summary.issues|intcomma_l10n }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Affected visitors" %}</div><div class="kpi-value" style="color:var(--ops-warning)">{{ summary.occurrences|intcomma_l10n }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Open" %}</div><div class="kpi-value" style="color:var(--ops-info)">{{ summary.open|intcomma_l10n }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Critical open" %}</div><div class="kpi-value" style="color:var(--ops-danger)">{{ summary.critical|intcomma_l10n }}</div></div></div></div>
+  </div>
+  <div class="card table-card">
+  {% if object_list %}
+  <div class="table-responsive"><table class="table table-hover align-middle table-stack">
+    <thead><tr><th>{% translate "Issue" %}</th><th>{% translate "Project" %}</th><th>{% translate "Priority" %}</th><th class="text-end">{% translate "Visitors" %}</th><th>{% translate "Status" %}</th><th>{% translate "Time" %}</th></tr></thead>
+    <tbody>{% for i in object_list %}<tr>
+      <td data-label="{% translate 'Issue' %}"><a class="fw-600" href="{{ i.get_absolute_url }}">{{ i.display_title }}</a>
+        <div class="small text-muted-ops"><i class="bi bi-{{ i.category.issue_type.icon }} me-1" style="color:{{ i.category.issue_type.color }}"></i>{{ i.category.issue_type }}{% if i.title %} › {{ i.category }}{% endif %}</div></td>
+      <td data-label="{% translate 'Project' %}">{{ i.project }}{% if i.show %}<div class="small text-muted-ops">{{ i.show.title }}</div>{% endif %}</td>
+      <td data-label="{% translate 'Priority' %}"><span class="badge text-bg-{{ i.severity_color }}-soft">{{ i.get_severity_display }}</span></td>
+      <td data-label="{% translate 'Visitors' %}" class="text-end num fw-600">{{ i.occurrence_count|intcomma_l10n }}</td>
+      <td data-label="{% translate 'Status' %}">{% if i.status == "open" %}<span class="badge text-bg-danger-soft">{{ i.get_status_display }}</span>{% elif i.status == "in_progress" %}<span class="badge text-bg-warning-soft">{{ i.get_status_display }}</span>{% elif i.status == "resolved" %}<span class="badge text-bg-success-soft">{{ i.get_status_display }}</span>{% else %}<span class="badge text-bg-secondary-soft">{{ i.get_status_display }}</span>{% endif %}</td>
+      <td data-label="{% translate 'Time' %}" class="small text-nowrap">{{ i.occurred_at|date:"j M H:i" }}<div class="text-muted-ops">{{ i.reported_by }}</div></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% pagination page_obj %}
+  {% else %}{% translate "No issues for this filter" as t %}{% include "components/empty_state.html" with icon="emoji-smile" title=t %}{% endif %}
+  </div>
+</div>

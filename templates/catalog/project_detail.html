@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+{% with p=object %}
+<div class="page-header">
+  <div class="min-w-0" style="--chip: {{ p.category.color }}">
+    <a href="{% url 'catalog:project_list' %}" class="small text-muted-ops"><i class="bi bi-arrow-left flip-rtl me-1"></i>{% translate "Projects" %}</a>
+    <h1 class="page-title">{{ p.name }}</h1>
+    <p class="page-subtitle"><span class="cat-chip me-2"><i class="bi bi-{{ p.category.icon }}"></i>{{ p.category }}</span>{{ p.season }} · {{ p.start_date|date:"j M" }} – {{ p.end_date|date:"j M Y" }}{% if p.location %} · <i class="bi bi-geo-alt"></i> {{ p.location }}{% endif %}</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    {% if perms.operations.add_attendancereport %}<a href="{% url 'operations:report_create' %}?project={{ p.pk }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>{% translate "Record numbers" %}</a>{% endif %}
+    {% if perms.issues.add_issue %}<a href="{% url 'issues:issue_create' %}?project={{ p.pk }}" class="btn btn-soft"><i class="bi bi-exclamation-octagon me-1"></i>{% translate "Log an issue" %}</a>{% endif %}
+    {% if can_change %}<a href="{% url 'catalog:project_update' p.pk %}" class="btn btn-soft btn-icon" title="{% translate 'Edit' %}"><i class="bi bi-pencil"></i></a>{% endif %}
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body d-flex gap-3 align-items-center"><div class="kpi-icon tone-primary"><i class="bi bi-person-gear"></i></div><div><div class="kpi-label">{% translate "Project managers" %}</div><div class="kpi-value">{{ p.managers_count }}</div></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body d-flex gap-3 align-items-center"><div class="kpi-icon tone-info"><i class="bi bi-person-badge"></i></div><div><div class="kpi-label">{% translate "Supervisors" %}</div><div class="kpi-value">{{ p.supervisors_count }}</div></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body d-flex gap-3 align-items-center"><div class="kpi-icon tone-success"><i class="bi bi-people"></i></div><div><div class="kpi-label">{% translate "Organizers" %}</div><div class="kpi-value">{{ p.organizers_count }}</div></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body d-flex gap-3 align-items-center"><div class="kpi-icon tone-warning"><i class="bi bi-upc-scan"></i></div><div><div class="kpi-label">{% translate "Scanner devices" %}</div><div class="kpi-value">{{ p.scanners_count }}</div></div></div></div></div>
+</div>
+
+<ul class="nav nav-pills gap-2 mb-3">
+  <li class="nav-item"><a class="nav-link{% if tab == 'overview' %} active{% endif %}" href="?tab=overview">{% translate "Overview" %}</a></li>
+  <li class="nav-item"><a class="nav-link{% if tab == 'team' %} active{% endif %}" href="?tab=team">{% translate "Team" %} <span class="badge text-bg-secondary-soft">{{ members|length }}</span></a></li>
+  <li class="nav-item"><a class="nav-link{% if tab == 'venues' %} active{% endif %}" href="?tab=venues">{% translate "Venues & shows" %}</a></li>
+</ul>
+
+{% if tab == "team" %}
+<div class="row g-3">
+  <div class="col-lg-8"><div class="card table-card">
+    {% if members %}
+    <table class="table align-middle table-stack">
+      <thead><tr><th>{% translate "Member" %}</th><th>{% translate "Role in project" %}</th><th>{% translate "Mobile" %}</th><th></th></tr></thead>
+      <tbody>{% for m in members %}<tr>
+        <td data-label="{% translate 'Member' %}"><div class="d-flex align-items-center gap-2"><span class="avatar">{{ m.user.initials }}</span><div><div class="fw-600">{{ m.user }}</div><div class="small text-muted-ops">{{ m.user.job_title }}</div></div></div></td>
+        <td data-label="{% translate 'Role in project' %}"><span class="badge text-bg-primary-soft">{{ m.get_role_display }}</span></td>
+        <td data-label="{% translate 'Mobile' %}" class="num">{% if m.user.phone %}<a href="tel:{{ m.user.phone }}">{{ m.user.phone }}</a>{% else %}—{% endif %}</td>
+        <td class="text-end actions-cell">{% if perms.catalog.delete_projectmember %}<form method="post" action="{% url 'catalog:member_remove' p.pk m.pk %}">{% csrf_token %}<button class="btn btn-sm btn-soft text-danger" data-confirm="{% translate 'Remove this member from the project?' %}"><i class="bi bi-person-dash"></i></button></form>{% endif %}</td>
+      </tr>{% endfor %}</tbody>
+    </table>
+    {% else %}{% translate "No team members yet" as t %}{% include "components/empty_state.html" with icon="people" title=t %}{% endif %}
+  </div></div>
+  {% if member_form %}
+  <div class="col-lg-4"><form method="post" action="{% url 'catalog:member_add' p.pk %}" class="card">{% csrf_token %}
+    <div class="card-header">{% translate "Add a member" %}</div>
+    <div class="card-body"><div class="row g-3">{% field member_form.user %}{% field member_form.role %}</div>
+    <p class="small text-muted-ops mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>{% translate "Members see this project's data. Their role in the system decides what they can do." %}</p></div>
+    <div class="sticky-actions text-end"><button class="btn btn-primary"><i class="bi bi-person-plus me-1"></i>{% translate "Add" %}</button></div>
+  </form></div>
+  {% endif %}
+</div>
+
+{% elif tab == "venues" %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between align-items-center">{% translate "Upcoming shows" %}
+        <div class="d-flex gap-2"><a href="{% url 'catalog:show_list' p.pk %}" class="btn btn-sm btn-soft">{% translate "All shows" %}</a>
+        {% if can_manage_shows %}<a href="{% url 'catalog:show_create' p.pk %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i>{% translate "Add show" %}</a>{% endif %}</div>
+      </div>
+      {% if upcoming_shows %}
+      <div class="list-group list-group-flush">{% for s in upcoming_shows %}
+        <div class="list-group-item d-flex justify-content-between align-items-center gap-2">
+          <div><div class="fw-600">{{ s.title }}{% if s.is_cancelled %} <span class="badge text-bg-danger-soft">{% translate "Cancelled" %}</span>{% endif %}</div>
+            <div class="small text-muted-ops"><i class="bi bi-calendar-event me-1"></i>{{ s.date|date:"D j M" }} · {{ s.start_time|time:"H:i" }}{% if s.venue %} · <i class="bi bi-geo"></i> {{ s.venue }}{% endif %}</div></div>
+          {% if s.effective_category %}<span class="cat-chip" style="--chip: {{ s.effective_category.color }}">{{ s.effective_category }}</span>{% endif %}
+        </div>{% endfor %}</div>
+      {% else %}{% translate "No upcoming shows" as t %}{% translate "Projects without shows record one set of numbers per day." as tx %}{% include "components/empty_state.html" with icon="ticket-perforated" title=t text=tx %}{% endif %}
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mb-3"><div class="card-header">{% translate "Venues" %}</div>
+      {% if venues %}<div class="list-group list-group-flush">{% for v in venues %}
+        <div class="list-group-item d-flex justify-content-between align-items-center"><div><div class="fw-600">{{ v.name }}{% if not v.is_active %} <span class="badge text-bg-secondary-soft">{% translate "Inactive" %}</span>{% endif %}</div>
+          <div class="small text-muted-ops">{% if v.capacity %}{{ v.capacity|intcomma_l10n }} {% translate "capacity" %} · {% endif %}{{ v.show_count }} {% translate "shows" %}</div></div>
+          {% if perms.catalog.change_venue %}<a href="{% url 'catalog:venue_edit' p.pk v.pk %}" class="btn btn-sm btn-soft"><i class="bi bi-pencil"></i></a>{% endif %}</div>{% endfor %}</div>
+      {% else %}<div class="card-body small text-muted-ops">{% translate "No venues. Add the stages or halls of this project (e.g. theatres inside Boulevard City)." %}</div>{% endif %}
+    </div>
+    {% if venue_form %}<form method="post" action="{% url 'catalog:venue_add' p.pk %}" class="card">{% csrf_token %}
+      <div class="card-header">{% translate "Add a venue" %}</div>
+      <div class="card-body"><div class="row g-3">{% field venue_form.name_ar %}{% field venue_form.name_en %}{% field venue_form.capacity %}</div></div>
+      <div class="sticky-actions text-end"><button class="btn btn-primary">{% translate "Add" %}</button></div></form>{% endif %}
+  </div>
+</div>
+
+{% else %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header"><i class="bi bi-clock me-1"></i>{% translate "Daily schedule" %}</div><div class="card-body">
+    <div class="stat-line"><span>{% translate "Gates open" %}</span><span class="fw-600 num">{{ p.gates_open_time|time:"H:i"|default:"—" }}</span></div>
+    <div class="stat-line"><span>{% translate "Gates close" %}</span><span class="fw-600 num">{{ p.gates_close_time|time:"H:i"|default:"—" }}</span></div>
+    <div class="stat-line"><span>{% translate "Staff check-in" %}</span><span class="fw-600 num">{{ p.staff_in_time|time:"H:i"|default:"—" }}</span></div>
+    <div class="stat-line"><span>{% translate "Staff check-out" %}</span><span class="fw-600 num">{{ p.staff_out_time|time:"H:i"|default:"—" }}</span></div>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header"><i class="bi bi-link-45deg me-1"></i>{% translate "Shortcuts" %}</div><div class="card-body d-grid gap-2">
+    {% if perms.operations.view_attendancereport %}<a class="btn btn-soft text-start" href="{% url 'operations:report_list' %}?project={{ p.pk }}"><i class="bi bi-clipboard-data me-2"></i>{% translate "Daily numbers of this project" %}</a>{% endif %}
+    {% if perms.issues.view_issue %}<a class="btn btn-soft text-start" href="{% url 'issues:issue_list' %}?project={{ p.pk }}"><i class="bi bi-exclamation-octagon me-2"></i>{% translate "Issues of this project" %}</a>{% endif %}
+    <a class="btn btn-soft text-start" href="{% url 'dashboard:home' %}?project={{ p.pk }}&period=season"><i class="bi bi-graph-up me-2"></i>{% translate "Project dashboard" %}</a>
+  </div></div></div>
+  {% if p.notes %}<div class="col-12"><div class="card"><div class="card-body"><div class="small text-muted-ops mb-1">{% translate "Notes" %}</div>{{ p.notes|linebreaksbr }}</div></div></div>{% endif %}
+</div>
+{% endif %}
+{% endwith %}
+{% endblock %}

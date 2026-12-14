@@ -1,0 +1,55 @@
+{% load ops %}
+<div id="crud-table" class="card table-card">
+  {% if object_list %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle table-stack">
+      <thead><tr>
+        <th>{% translate "User" %}</th><th>{% translate "Roles" %}</th><th>{% translate "Mobile" %}</th>
+        <th>{% translate "Last sign-in" %}</th><th>{% translate "Status" %}</th><th class="text-end">{% translate "Actions" %}</th>
+      </tr></thead>
+      <tbody>
+      {% for u in object_list %}
+        <tr>
+          <td data-label="{% translate 'User' %}">
+            <div class="d-flex align-items-center gap-2">
+              {% if u.avatar %}<img class="avatar" src="{{ u.avatar.url }}" alt="">{% else %}<span class="avatar">{{ u.initials }}</span>{% endif %}
+              <div class="min-w-0"><div class="fw-600">{{ u }}{% if u.is_superuser %} <i class="bi bi-patch-check-fill text-warning" title="{% translate 'Superuser' %}"></i>{% endif %}</div>
+                <div class="small text-muted-ops text-truncate">{{ u.username }}{% if u.email %} · {{ u.email }}{% endif %}</div></div>
+            </div>
+          </td>
+          <td data-label="{% translate 'Roles' %}">{% for g in u.groups.all %}<span class="badge text-bg-primary-soft me-1">{{ g.profile.display_name|default:g.name }}</span>{% empty %}<span class="text-muted-ops">—</span>{% endfor %}</td>
+          <td data-label="{% translate 'Mobile' %}" class="num">{{ u.phone|default:"—" }}</td>
+          <td data-label="{% translate 'Last sign-in' %}" class="small">{% if u.last_login %}{{ u.last_login|timesince }}{% else %}<span class="text-muted-ops">{% translate "Never" %}</span>{% endif %}</td>
+          <td data-label="{% translate 'Status' %}">{% if u.is_active %}<span class="badge text-bg-success-soft">{% translate "Active" %}</span>{% else %}<span class="badge text-bg-secondary-soft">{% translate "Inactive" %}</span>{% endif %}</td>
+          <td class="text-end actions-cell text-nowrap">
+            {% if u.pk != request.user.pk and u.is_active %}{% if request.user.is_superuser or perms.accounts.hijack_user and not u.is_superuser %}
+              <form method="post" action="{% url 'hijack:acquire' %}" class="d-inline">{% csrf_token %}
+                <input type="hidden" name="user_pk" value="{{ u.pk }}"><input type="hidden" name="next" value="{% url 'dashboard:home' %}">
+                <button class="btn btn-sm btn-soft" type="submit" title="{% translate 'Login as' %}"><i class="bi bi-incognito"></i></button>
+              </form>
+            {% endif %}{% endif %}
+            {% if can_change and not u.is_superuser or can_change and request.user.is_superuser %}
+              <a class="btn btn-sm btn-soft" href="{% url 'accounts:user_update' u.pk %}" title="{% translate 'Edit' %}"><i class="bi bi-pencil"></i></a>
+              <div class="dropdown d-inline">
+                <button class="btn btn-sm btn-soft" data-bs-toggle="dropdown" type="button" aria-label="{% translate 'More' %}"><i class="bi bi-three-dots"></i></button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="{% url 'accounts:user_set_password' u.pk %}"><i class="bi bi-key me-2"></i>{% translate "Set password" %}</a></li>
+                  {% if u.pk != request.user.pk %}
+                  <li><form method="post" action="{% url 'accounts:user_toggle_active' u.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="dropdown-item" type="submit">{% if u.is_active %}<i class="bi bi-pause-circle me-2"></i>{% translate "Deactivate" %}{% else %}<i class="bi bi-play-circle me-2"></i>{% translate "Activate" %}{% endif %}</button></form></li>
+                  {% if can_delete %}<li><a class="dropdown-item text-danger" href="{% url 'accounts:user_delete' u.pk %}"><i class="bi bi-trash me-2"></i>{% translate "Delete" %}</a></li>{% endif %}
+                  {% endif %}
+                </ul>
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% pagination page_obj %}
+  {% else %}
+    {% translate "No users found" as t %}{% include "components/empty_state.html" with icon="people" title=t %}
+  {% endif %}
+</div>

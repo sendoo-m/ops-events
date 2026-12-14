@@ -1,0 +1,34 @@
+{% load ops %}
+<div id="crud-table">
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Bookings" %}</div><div class="kpi-value">{{ totals.bookings|intcomma_l10n }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Check-ins" %}</div><div class="kpi-value" style="color:var(--ops-brand)">{{ totals.checked_in|intcomma_l10n }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "No-show" %}</div><div class="kpi-value" style="color:var(--ops-warning)">{{ totals.no_show|intcomma_l10n }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Attendance rate" %}</div><div class="kpi-value" style="color:var(--ops-success)">{{ totals.rate|percent }}</div></div></div></div>
+  </div>
+  <form method="post" action="{% url 'operations:report_bulk_approve' %}" class="card table-card">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% if object_list %}
+    <div class="table-responsive"><table class="table table-hover align-middle table-stack">
+      <thead><tr>
+        {% if can_approve %}<th style="width:1%"><input class="form-check-input" type="checkbox" onclick="this.closest('table').querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)" aria-label="{% translate 'Select all' %}"></th>{% endif %}
+        <th>{% translate "Date" %}</th><th>{% translate "Project / show" %}</th><th class="text-end">{% translate "Bookings" %}</th><th class="text-end">{% translate "Check-ins" %}</th><th class="text-end">{% translate "No-show" %}</th><th>{% translate "Attendance" %}</th><th>{% translate "Status" %}</th><th>{% translate "Submitted by" %}</th>
+      </tr></thead>
+      <tbody>{% for r in object_list %}<tr>
+        {% if can_approve %}<td>{% if r.status != "approved" %}<input class="form-check-input" type="checkbox" name="ids" value="{{ r.pk }}" aria-label="{% translate 'Select' %}">{% endif %}</td>{% endif %}
+        <td data-label="{% translate 'Date' %}" class="num text-nowrap">{{ r.date|date:"D j M" }}</td>
+        <td data-label="{% translate 'Project / show' %}"><a class="fw-600" href="{{ r.get_absolute_url }}">{{ r.project }}</a>
+          {% if r.show %}<div class="small text-muted-ops"><i class="bi bi-ticket-perforated me-1"></i>{{ r.show.title }}{% if r.show.venue %} · {{ r.show.venue }}{% endif %} · {{ r.show.start_time|time:"H:i" }}</div>{% endif %}</td>
+        <td data-label="{% translate 'Bookings' %}" class="num text-end">{{ r.bookings_total|intcomma_l10n }}</td>
+        <td data-label="{% translate 'Check-ins' %}" class="num text-end fw-600">{{ r.checked_in_total|intcomma_l10n }}</td>
+        <td data-label="{% translate 'No-show' %}" class="num text-end text-muted-ops">{{ r.no_show|intcomma_l10n }}</td>
+        <td data-label="{% translate 'Attendance' %}" style="min-width:120px"><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1"><div class="progress-bar" style="width: {{ r.attendance_rate|default:0|floatformat:0 }}%"></div></div><span class="small num">{{ r.attendance_rate|percent:0 }}</span></div></td>
+        <td data-label="{% translate 'Status' %}">{% if r.status == "approved" %}<span class="badge text-bg-success-soft"><i class="bi bi-lock-fill me-1"></i>{{ r.get_status_display }}</span>{% else %}<span class="badge text-bg-info-soft">{{ r.get_status_display }}</span>{% endif %}</td>
+        <td data-label="{% translate 'Submitted by' %}" class="small">{{ r.submitted_by }}<div class="text-muted-ops">{{ r.created_at|time:"H:i" }}</div></td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    {% if can_approve %}<div class="px-3 pt-3"><button class="btn btn-sm btn-success" type="submit"><i class="bi bi-check2-all me-1"></i>{% translate "Approve selected" %}</button></div>{% endif %}
+    {% pagination page_obj %}
+    {% else %}{% translate "No numbers recorded for this filter" as t %}{% include "components/empty_state.html" with icon="clipboard-data" title=t %}{% endif %}
+  </form>
+</div>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block vendor_js %}<script src="{% static 'vendor/echarts.min.js' %}"></script>{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">{% blocktranslate with name=request.user.first_name|default:request.user %}Hello, {{ name }}{% endblocktranslate %} 👋</h1>
+    <p class="page-subtitle">{{ today|date:"l j F Y" }}</p></div>
+  <div class="d-flex gap-2 flex-wrap">
+    {% if perms.operations.add_attendancereport %}<a href="{% url 'operations:report_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>{% translate "Record today's numbers" %}</a>{% endif %}
+    {% if perms.issues.add_issue %}<a href="{% url 'issues:issue_create' %}" class="btn btn-soft"><i class="bi bi-exclamation-octagon me-1"></i>{% translate "Log an issue" %}</a>{% endif %}
+    {% if perms.reports.export_reports %}<a href="{% url 'reports:index' %}?{{ request.GET.urlencode }}" class="btn btn-soft"><i class="bi bi-download me-1"></i>{% translate "Export" %}</a>{% endif %}
+  </div>
+</div>
+
+<form class="filters" method="get" hx-get="{% url 'dashboard:home' %}" hx-target="#dashboard-body" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change" hx-indicator="#dashboard-body">
+  <div class="row g-2 align-items-end">
+    <div class="col-12 col-lg-auto">
+      <div class="btn-group flex-wrap" role="group" aria-label="{% translate 'Period' %}">
+        {% for value, label in presets %}
+          <input type="radio" class="btn-check" name="period" id="period-{{ value }}" value="{{ value }}" onchange="this.form.date_from.value='';this.form.date_to.value='';" {% if form.period.value|default:'14' == value and not form.date_from.value %}checked{% endif %}>
+          <label class="btn btn-soft btn-sm" for="period-{{ value }}">{{ label }}</label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-6 col-md"><label class="form-label small mb-1">{{ form.season.label }}</label>{{ form.season }}</div>
+    <div class="col-6 col-md"><label class="form-label small mb-1">{{ form.category.label }}</label>{{ form.category }}</div>
+    <div class="col-12 col-md"><label class="form-label small mb-1">{{ form.project.label }}</label>{{ form.project }}</div>
+    <div class="col-6 col-md-auto"><label class="form-label small mb-1">{{ form.date_from.label }}</label>{{ form.date_from }}</div>
+    <div class="col-6 col-md-auto"><label class="form-label small mb-1">{{ form.date_to.label }}</label>{{ form.date_to }}</div>
+    <div class="col-auto"><a href="{% url 'dashboard:home' %}" class="btn btn-soft" title="{% translate 'Clear filters' %}"><i class="bi bi-x-lg"></i></a></div>
+  </div>
+</form>
+
+{% include "dashboard/_body.html" %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+<div class="page-header">
+  <div class="d-flex align-items-center gap-3">
+    {% if request.user.avatar %}<img class="avatar" style="width:64px;height:64px" src="{{ request.user.avatar.url }}" alt="">{% else %}<span class="avatar" style="width:64px;height:64px;font-size:1.3rem">{{ request.user.initials }}</span>{% endif %}
+    <div><h1 class="page-title">{{ request.user }}</h1>
+      <p class="page-subtitle">{{ request.user.username }}{% for g in request.user.groups.all %} · <span class="badge text-bg-primary-soft">{{ g.profile.display_name|default:g.name }}</span>{% endfor %}</p></div>
+  </div>
+  <a href="{% url 'accounts:password_change' %}" class="btn btn-soft"><i class="bi bi-key me-1"></i>{% translate "Change password" %}</a>
+</div>
+<form method="post" enctype="multipart/form-data" class="card" novalidate>{% csrf_token %}
+  <div class="card-body"><div class="row g-3">{% form_fields form %}</div></div>
+  <div class="sticky-actions text-end"><button class="btn btn-primary px-4"><i class="bi bi-check2 me-1"></i>{% translate "Save" %}</button></div>
+</form>
+{% endblock %}

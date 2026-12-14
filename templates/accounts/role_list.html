@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">{{ page_title }}</h1>
+    <p class="page-subtitle">{% translate "Give permissions to a role, then give the role to users." %}</p></div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'accounts:permission_matrix' %}" class="btn btn-soft"><i class="bi bi-grid-3x3 me-1"></i>{% translate "Permission matrix" %}</a>
+    {% if perms.auth.add_group %}<a href="{% url 'accounts:role_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>{% translate "Add role" %}</a>{% endif %}
+  </div>
+</div>
+<div class="row g-3">
+  {% for g in object_list %}
+  <div class="col-md-6 col-xl-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-start gap-3">
+          <div class="kpi-icon" style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb, {{ g.profile.color|default:'#6d4aff' }} 15%, transparent);color:{{ g.profile.color|default:'#6d4aff' }}"><i class="bi bi-shield-check"></i></div>
+          <div class="min-w-0 flex-grow-1">
+            <h2 class="h6 fw-bold mb-1">{{ g.profile.display_name|default:g.name }}</h2>
+            <p class="small text-muted-ops mb-2">{{ g.profile.description|default:"" }}</p>
+            <div class="d-flex gap-3 small"><span><i class="bi bi-people me-1"></i>{{ g.members }} {% translate "users" %}</span><span><i class="bi bi-key me-1"></i>{{ g.perms }} {% translate "permissions" %}</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent border-ops d-flex gap-2 justify-content-end">
+        <a href="{% url 'accounts:user_list' %}?groups={{ g.pk }}" class="btn btn-sm btn-soft">{% translate "Members" %}</a>
+        {% if perms.auth.change_group %}<a href="{% url 'accounts:role_update' g.pk %}" class="btn btn-sm btn-soft"><i class="bi bi-pencil"></i></a>{% endif %}
+        {% if perms.auth.delete_group %}<a href="{% url 'accounts:role_delete' g.pk %}" class="btn btn-sm btn-soft text-danger"><i class="bi bi-trash"></i></a>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="card">{% translate "No roles yet" as t %}{% include "components/empty_state.html" with icon="shield" title=t %}</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

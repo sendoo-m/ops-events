@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+{% translate "Name, logo and colours used across the system and in exported reports." as sub %}
+{% include "partials/page_header.html" with subtitle=sub %}
+<form method="post" enctype="multipart/form-data" class="card" novalidate>
+  {% csrf_token %}
+  <div class="card-body">
+    <h2 class="h6 fw-bold mb-3"><i class="bi bi-type me-1"></i>{% translate "Identity" %}</h2>
+    <div class="row g-3 mb-4">
+      {% field form.site_name_ar col="col-md-6" %}{% field form.site_name_en col="col-md-6" %}
+      {% field form.organization_ar col="col-md-6" %}{% field form.organization_en col="col-md-6" %}
+    </div>
+    <h2 class="h6 fw-bold mb-3"><i class="bi bi-image me-1"></i>{% translate "Logo & colours" %}</h2>
+    <div class="row g-3 mb-4">
+      {% field form.logo_light col="col-md-4" %}{% field form.logo_dark col="col-md-4" %}{% field form.favicon col="col-md-4" %}
+      <div class="col-md-4">
+        {% field form.primary_color col="" class="form-control form-control-color" %}
+      </div>
+      <div class="col-md-8 d-flex gap-3 align-items-center">
+        {% if site_settings.logo_light %}<div class="p-3 rounded-ops border border-ops bg-white"><img src="{{ site_settings.logo_light.url }}" style="max-height:40px" alt=""></div>{% endif %}
+        {% if site_settings.logo_dark %}<div class="p-3 rounded-ops" style="background:#161c2d"><img src="{{ site_settings.logo_dark.url }}" style="max-height:40px" alt=""></div>{% endif %}
+      </div>
+    </div>
+    <h2 class="h6 fw-bold mb-3"><i class="bi bi-file-earmark-text me-1"></i>{% translate "Reports" %}</h2>
+    <div class="row g-3">
+      {% field form.support_email col="col-md-4" %}{% field form.report_footer_ar col="col-md-4" %}{% field form.report_footer_en col="col-md-4" %}
+    </div>
+  </div>
+  <div class="sticky-actions d-flex justify-content-end">
+    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check2 me-1"></i>{% translate "Save settings" %}</button>
+  </div>
+</form>
+{% endblock %}

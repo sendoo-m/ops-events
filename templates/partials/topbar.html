@@ -1,0 +1,56 @@
+{% get_current_language as LANG %}
+<header class="app-topbar d-flex align-items-center gap-2 px-3">
+  <button class="btn btn-soft btn-icon d-lg-none" type="button" data-sidebar-toggle aria-label="{% translate 'Menu' %}"><i class="bi bi-list fs-5"></i></button>
+  <div class="min-w-0 flex-grow-1">
+    <div class="fw-600 text-truncate d-lg-none">{{ site_settings.site_name }}</div>
+  </div>
+
+  {# Language #}
+  <form method="post" action="{% url 'core:set_language' %}" class="m-0">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <input type="hidden" name="language" value="{% if LANG == 'ar' %}en{% else %}ar{% endif %}">
+    <button class="btn btn-soft btn-sm fw-600" type="submit" title="{% translate 'Change language' %}">
+      <i class="bi bi-translate me-1"></i>{% if LANG == 'ar' %}English{% else %}العربية{% endif %}
+    </button>
+  </form>
+
+  {# Theme #}
+  <div class="dropdown">
+    <button class="btn btn-soft btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% translate 'Theme' %}">
+      <i data-theme-icon class="bi bi-circle-half"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item" href="#" data-theme-option="light"><i class="bi bi-sun me-2"></i>{% translate "Light" %}</a></li>
+      <li><a class="dropdown-item" href="#" data-theme-option="dark"><i class="bi bi-moon-stars me-2"></i>{% translate "Dark" %}</a></li>
+      <li><a class="dropdown-item" href="#" data-theme-option="auto"><i class="bi bi-circle-half me-2"></i>{% translate "Automatic" %}</a></li>
+    </ul>
+  </div>
+
+  {# Notifications (polled) #}
+  <div class="dropdown" id="bell" hx-get="{% url 'notifications:bell' %}" hx-trigger="load, every 60s" hx-swap="innerHTML">
+    <button class="btn btn-soft btn-icon position-relative" type="button" aria-label="{% translate 'Notifications' %}"><i class="bi bi-bell"></i></button>
+  </div>
+
+  {# User #}
+  <div class="dropdown">
+    <button class="btn p-0 border-0 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      {% if request.user.avatar %}<img class="avatar" src="{{ request.user.avatar.url }}" alt="">{% else %}<span class="avatar">{{ request.user.initials }}</span>{% endif %}
+      <span class="d-none d-md-block text-start lh-sm">
+        <span class="d-block fw-600 small">{{ request.user }}</span>
+        <span class="d-block text-muted-ops" style="font-size:.72rem">{{ request.user.job_title|default:request.user.username }}</span>
+      </span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="bi bi-person me-2"></i>{% translate "My profile" %}</a></li>
+      <li><a class="dropdown-item" href="{% url 'accounts:password_change' %}"><i class="bi bi-key me-2"></i>{% translate "Change password" %}</a></li>
+      <li><a class="dropdown-item" href="{% url 'notifications:list' %}"><i class="bi bi-bell me-2"></i>{% translate "Notifications" %}</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li>
+        <form method="post" action="{% url 'accounts:logout' %}" class="m-0">{% csrf_token %}
+          <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2 flip-rtl"></i>{% translate "Sign out" %}</button>
+        </form>
+      </li>
+    </ul>
+  </div>
+</header>

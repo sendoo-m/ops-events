@@ -1,0 +1,3 @@
+{% extends "core/crud/list.html" %}
+{% block subtitle %}<p class="page-subtitle">{% translate "Accounts, roles and access. Use “Login as” to see the system exactly as a user sees it." %}</p>{% endblock %}
+{% block actions %}{% if perms.auth.view_group %}<a href="{% url 'accounts:role_list' %}" class="btn btn-soft"><i class="bi bi-shield-lock me-1"></i>{% translate "Roles" %}</a>{% endif %}{% endblock %}

@@ -1,0 +1,19 @@
+<button class="btn btn-soft btn-icon position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% translate 'Notifications' %}">
+  <i class="bi bi-bell{% if unread_count %}-fill{% endif %}"></i>
+  {% if unread_count %}<span class="bell-badge">{% if unread_count > 9 %}9+{% else %}{{ unread_count }}{% endif %}</span>{% endif %}
+</button>
+<div class="dropdown-menu dropdown-menu-end notif-menu">
+  <div class="d-flex justify-content-between align-items-center px-2 py-1 mb-1">
+    <span class="fw-600">{% translate "Notifications" %}</span>
+    {% if unread_count %}<button class="btn btn-link btn-sm p-0" hx-post="{% url 'notifications:mark_all_read' %}" hx-target="#bell" hx-swap="innerHTML">{% translate "Mark all read" %}</button>{% endif %}
+  </div>
+  {% for n in latest %}
+    <a class="notif-item{% if not n.is_read %} unread{% endif %}" href="{% url 'notifications:open' n.pk %}">
+      <span class="notif-icon tone-{{ n.level }}"><i class="bi bi-{{ n.icon }}"></i></span>
+      <span class="min-w-0"><span class="d-block fw-600 small">{{ n.title }}</span>{% if n.body %}<span class="d-block small text-muted-ops text-truncate">{{ n.body }}</span>{% endif %}<span class="d-block text-muted-ops" style="font-size:.7rem">{{ n.created_at|timesince }}</span></span>
+    </a>
+  {% empty %}
+    <div class="empty-state py-4"><i class="bi bi-bell-slash"></i>{% translate "You are all caught up" %}</div>
+  {% endfor %}
+  <div class="border-top border-ops mt-1 pt-1 text-center"><a href="{% url 'notifications:list' %}" class="small">{% translate "View all" %}</a></div>
+</div>

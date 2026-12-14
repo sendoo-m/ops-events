@@ -3,7 +3,7 @@
 ## 1. التقنيات المختارة
 | الطبقة | الاختيار | السبب |
 |---|---|---|
-| اللغة/الإطار | **Python 3.12 + Django 5.2 LTS** | نسخة دعم طويل (لحد 2028)، والمكتبات كلها متوافقة معاها |
+| اللغة/الإطار | **Python 3.12+ + Django 5.2 LTS** | نسخة دعم طويل (لحد 2028)، والمكتبات كلها متوافقة معاها |
 | الواجهة | **Django Templates + HTMX + Bootstrap 5.3 (RTL)** | Bootstrap 5.3 فيه RTL جاهز ووضع غامق مدمج (`data-bs-theme`) |
 | تفاعلات صغيرة | **Alpine.js** (اقتراح) | لحاجات زي القوائم والمودال بدون JavaScript كتير، وبيشتغل كويس مع HTMX |
 | الرسوم البيانية | **Apache ECharts** (اقتراح بدل Chart.js) | أشكال أكتر (خريطة حرارية، gauge)، دعم RTL، وثيمات فاتح/غامق جاهزة |
@@ -57,52 +57,75 @@ ops-events/
 ```
 
 ## 4. نموذج البيانات (ERD)
+> محدّث حسب القرارات في `04-DECISIONS.md` (الأعداد والأوقات ثابتة على المشروع، تقرير لكل عرض، كل زائر متأثر = تكرار).
+
 ```mermaid
 erDiagram
     Season ||--o{ Project : contains
     Category ||--o{ Project : classifies
     Project ||--o{ ProjectMember : has
     User ||--o{ ProjectMember : assigned
-    Project ||--o{ DailyReport : has
+    Project ||--o{ Venue : has
+    Venue ||--o{ Show : hosts
+    Project ||--o{ Show : schedules
+    Project ||--o{ AttendanceReport : has
+    Show |o--o| AttendanceReport : "one per show"
     Project ||--o{ Issue : has
+    Show |o--o{ Issue : "optional"
     IssueType ||--o{ IssueCategory : groups
     IssueCategory ||--o{ Issue : classifies
-    User ||--o{ Issue : reports
+    Issue ||--o{ IssueOccurrence : "each affected visitor"
     User ||--o{ Notification : receives
 ```
 
 ### الجداول الأساسية
-**Season (الموسم)**: `name_ar, name_en, slug, start_date, end_date, is_active, logo`
+**Season (الموسم)**: `name_ar, name_en, start_date, end_date, is_active`
 
-**Category (القسم)**: `name_ar, name_en, code (zones/popup/concerts/plays/experiences), icon, color, order, is_active`
+**Category (التصنيف)**: `name_ar, name_en, code (zones/popup/concerts/plays/experiences), icon, color, has_shows, order, is_active`
+← `has_shows` معناه إن المشروع ده بيتسجل حضوره لكل عرض لوحده (حفلات/مسرحيات).
 
-**Project (المشروع)**: `season, category, name_ar, name_en, location, start_date, end_date, status`
-+ القيم الافتراضية: `default_scanners, default_supervisors, default_organizers, default_gates_open, default_gates_close, default_staff_in, default_staff_out`
+**Project (المشروع)**: `season, category, name_ar/en, location_ar/en, start_date, end_date, status, notes`
++ **أعداد ثابتة طول مدة المشروع** (قرار Q1): `managers_count, supervisors_count, organizers_count, scanners_count`
++ **أوقات ثابتة**: `gates_open_time, gates_close_time, staff_in_time, staff_out_time`
++ صلاحية مخصصة: `view_all_projects`
 
-**ProjectMember (فريق المشروع)**: `project, user, role (manager/supervisor/organizer)` ← بيحدد مين يشوف أنهي مشروع
+**ProjectMember (فريق المشروع)**: `project, user, role (manager/supervisor/organizer/viewer)` ← بيحدد مين يشوف أنهي مشروع
 
-**DailyReport (التقرير اليومي)**: `project, date (unique مع المشروع), bookings_total, checked_in_total,
-scanners_count, supervisors_count, organizers_count, gates_open_at, gates_close_at, staff_in_at, staff_out_at,
-notes, status (draft/submitted/approved), submitted_by, submitted_at, approved_by, approved_at`
-+ خصائص محسوبة: `attendance_rate`, `no_show`
+**Venue (المسرح)**: `project, name_ar/en, capacity` ← مثال: مسرح محمد عبده داخل بوليفارد سيتي
+
+**Show (العرض)**: `project, venue, category, title_ar/en, date, start_time, end_time, is_cancelled`
+
+**AttendanceReport (تقرير الحضور)**: `project, show (اختياري), date, bookings_total, checked_in_total, notes,
+status (submitted/approved), submitted_by, approved_by, approved_at`
+- قيد في قاعدة البيانات: `checked_in_total <= bookings_total` (قرار Q2: الحجز أونلاين فقط).
+- تقرير واحد لكل (مشروع، يوم) لو مفيش عرض، وتقرير واحد لكل عرض (قرار Q4).
+- لو المشروع عنده عروض في اليوم ده، الفورم بيجبر اختيار العرض.
+- مدير المشروع يقدر **يضيف بس**؛ التعديل لصلاحية `change_attendancereport` (مدير التشغيل) فقط (قرار Q3). صلاحية `approve_attendancereport` للاعتماد.
+- خصائص محسوبة: `attendance_rate`, `no_show`
 
 **IssueType (نوع المشكلة)**: `app_user` (التطبيق والمستخدمين) / `event` (الفعالية) — قابل للإضافة
 
-**IssueCategory (تصنيف المشكلة)**: `issue_type, parent (اختياري), name_ar, name_en, suggested_solution_ar/en, default_severity, is_active`
+**IssueCategory (تصنيف المشكلة)**: `issue_type, name_ar/en, suggested_solution_ar/en, default_severity, is_active`
 
-**Issue (المشكلة)**: `project, category, title, description, severity, status, occurred_at, affected_count,
-attachment, reported_by, assigned_to, resolution, resolved_at, resolved_by`
+**Issue (المشكلة)**: `project, show (اختياري), category, title, description, severity, status, occurred_at,
+attachment (صورة), reported_by, assigned_to, resolution, resolved_at, resolved_by` + صلاحية `view_visitor_pii`
 
-**Notification**: `recipient, verb, target (generic), level, is_read, created_at`
+**IssueOccurrence (تكرار المشكلة)**: `issue, occurred_at, visitor_name, visitor_email, visitor_phone, booking_reference, notes, recorded_by`
+← كل زائر متأثر صف لوحده (قرار Q5). "40 زائر عندهم مشكلة Apple ID" = مشكلة واحدة + 40 تكرار.
+بيانات الزائر بتظهر بس لصاحب `view_visitor_pii`، ومتخفية في سجل التدقيق.
 
-**SiteSettings (صف واحد)**: `site_name_ar/en, logo_light, logo_dark, favicon, default_language, timezone, primary_color`
+**Notification**: `recipient, title, body, url, level, is_read, created_at` (بيتعرض بـ HTMX polling كل 60 ثانية)
 
-**User**: موديل مخصص (`AbstractUser`) + `phone, avatar, preferred_language, preferred_theme`
+**SiteSettings (صف واحد)**: `site_name_ar/en, organization, logo_light, logo_dark, favicon, primary_color, report_footer`
+
+**User**: موديل مخصص (`AbstractUser`) + `phone, job_title, avatar, preferred_language, preferred_theme`
+
+**RoleProfile**: بيانات إضافية للـ Group (اسم عربي/إنجليزي، وصف، لون)
 
 ## 5. نظام الصلاحيات
 طبقتين:
 1. **ماذا يستطيع أن يفعل** ← صلاحيات Django + Groups (الأدوار). كل موديل ليه `view/add/change/delete`،
-   وصلاحيات مخصصة: `approve_dailyreport`, `export_reports`, `view_dashboard`, `manage_settings`, `hijack_user`, `view_all_projects`.
+   وصلاحيات مخصصة: `approve_attendancereport`, `export_reports`, `view_visitor_pii`, `change_sitesettings`, `hijack_user`, `view_all_projects`.
 2. **على أي بيانات** ← نطاق المشروع: اللي عنده `view_all_projects` يشوف كل حاجة، وغيره يشوف المشاريع
    اللي هو عضو فيها في `ProjectMember` فقط. النطاق ده متطبق مركزياً في `QuerySet` (مش في كل view لوحده) عشان ميحصلش تسريب بيانات.
 

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="auth-wrap">
+  <section class="auth-hero">
+    <div class="d-flex align-items-center gap-2">
+      {% if site_settings.logo_dark %}<img src="{{ site_settings.logo_dark.url }}" style="max-height:40px" alt="">{% elif site_settings.logo_light %}<img src="{{ site_settings.logo_light.url }}" style="max-height:40px" alt="">{% else %}<span class="brand-mark" style="background:rgba(255,255,255,.2)">{{ site_settings.site_name|slice:":1" }}</span>{% endif %}
+      <span class="fw-bold fs-5">{{ site_settings.site_name }}</span>
+    </div>
+    <div>
+      <h1>{% translate "On-ground operations, in one place." %}</h1>
+      <p class="opacity-75 fs-5 mb-0">{% translate "Daily bookings and check-ins, live issue tracking and clear reports for every season and project." %}</p>
+    </div>
+    <div class="d-flex gap-4 opacity-75 small">
+      <span><i class="bi bi-clipboard-data me-1"></i>{% translate "Daily numbers" %}</span>
+      <span><i class="bi bi-exclamation-octagon me-1"></i>{% translate "Issues" %}</span>
+      <span><i class="bi bi-graph-up me-1"></i>{% translate "Dashboards" %}</span>
+    </div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-lg-none d-flex align-items-center gap-2"><span class="brand-mark">{{ site_settings.site_name|slice:":1" }}</span><span class="fw-bold">{{ site_settings.site_name }}</span></div>
+        <div class="ms-auto d-flex gap-2">
+          {% get_current_language as LANG %}
+          <form method="post" action="{% url 'core:set_language' %}" class="m-0">{% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}"><input type="hidden" name="language" value="{% if LANG == 'ar' %}en{% else %}ar{% endif %}">
+            <button class="btn btn-soft btn-sm" type="submit"><i class="bi bi-translate me-1"></i>{% if LANG == 'ar' %}English{% else %}العربية{% endif %}</button>
+          </form>
+          <div class="dropdown">
+            <button class="btn btn-soft btn-sm btn-icon" style="width:32px;height:32px" data-bs-toggle="dropdown" type="button" aria-label="{% translate 'Theme' %}"><i data-theme-icon class="bi bi-circle-half"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" data-theme-option="light">{% translate "Light" %}</a></li>
+              <li><a class="dropdown-item" href="#" data-theme-option="dark">{% translate "Dark" %}</a></li>
+              <li><a class="dropdown-item" href="#" data-theme-option="auto">{% translate "Automatic" %}</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      {% block auth_content %}{% endblock %}
+    </div>
+  </section>
+</div>
+{% endblock %}

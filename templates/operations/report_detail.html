@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+{% with r=object %}
+<div class="row justify-content-center"><div class="col-lg-8 col-xl-7">
+<div class="page-header">
+  <div><a href="{% url 'operations:report_list' %}" class="small text-muted-ops"><i class="bi bi-arrow-left flip-rtl me-1"></i>{% translate "Attendance reports" %}</a>
+    <h1 class="page-title">{{ r.project }}</h1>
+    <p class="page-subtitle">{{ r.date|date:"l j F Y" }}{% if r.show %} · {{ r.show.title }}{% if r.show.venue %} — {{ r.show.venue }}{% endif %} · {{ r.show.start_time|time:"H:i" }}{% endif %}</p></div>
+  <div class="d-flex gap-2">
+    {% if can_change %}<a href="{% url 'operations:report_update' r.pk %}" class="btn btn-soft"><i class="bi bi-pencil me-1"></i>{% translate "Correct numbers" %}</a>{% endif %}
+    {% if can_approve %}<form method="post" action="{% url 'operations:report_approve' r.pk %}">{% csrf_token %}<button class="btn btn-success"><i class="bi bi-check2-circle me-1"></i>{% translate "Approve" %}</button></form>{% endif %}
+  </div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Bookings" %}</div><div class="kpi-value">{{ r.bookings_total|intcomma_l10n }}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Check-ins" %}</div><div class="kpi-value" style="color:var(--ops-brand)">{{ r.checked_in_total|intcomma_l10n }}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "No-show" %}</div><div class="kpi-value" style="color:var(--ops-warning)">{{ r.no_show|intcomma_l10n }}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card kpi"><div class="card-body"><div class="kpi-label">{% translate "Attendance" %}</div><div class="kpi-value" style="color:var(--ops-success)">{{ r.attendance_rate|percent }}</div></div></div></div>
+</div>
+<div class="card"><div class="card-body">
+  <div class="stat-line"><span>{% translate "Status" %}</span><span>{% if r.is_approved %}<span class="badge text-bg-success-soft"><i class="bi bi-lock-fill me-1"></i>{{ r.get_status_display }}</span>{% else %}<span class="badge text-bg-info-soft">{{ r.get_status_display }}</span>{% endif %}</span></div>
+  <div class="stat-line"><span>{% translate "Submitted by" %}</span><span>{{ r.submitted_by }} · {{ r.created_at|date:"SHORT_DATETIME_FORMAT" }}</span></div>
+  {% if r.approved_by %}<div class="stat-line"><span>{% translate "Approved by" %}</span><span>{{ r.approved_by }} · {{ r.approved_at|date:"SHORT_DATETIME_FORMAT" }}</span></div>{% endif %}
+  <div class="stat-line"><span>{% translate "Team on duty" %}</span><span>{{ r.project.supervisors_count }} {% translate "supervisors" %} · {{ r.project.organizers_count }} {% translate "organizers" %} · {{ r.project.scanners_count }} {% translate "scanners" %}</span></div>
+  {% if r.notes %}<div class="pt-2"><div class="small text-muted-ops">{% translate "Notes" %}</div>{{ r.notes|linebreaksbr }}</div>{% endif %}
+</div></div>
+</div></div>
+{% endwith %}
+{% endblock %}

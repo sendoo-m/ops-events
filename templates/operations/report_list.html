@@ -1,0 +1,8 @@
+{% extends "core/crud/list.html" %}
+{% block subtitle %}<p class="page-subtitle">{% translate "End-of-day bookings and QR check-ins, per project or per show." %}</p>{% endblock %}
+{% block actions %}
+  <a href="{% url 'operations:report_missing' %}" class="btn btn-soft position-relative"><i class="bi bi-hourglass-split me-1"></i>{% translate "Missing today" %}{% if missing_today %} <span class="badge text-bg-danger ms-1">{{ missing_today|length }}</span>{% endif %}</a>
+  <button type="button" class="btn btn-soft" data-copy-url="{% url 'reports:daily_text' %}" title="{% translate 'Copy today’s summary for WhatsApp' %}"><i class="bi bi-whatsapp"></i></button>
+  {% if perms.operations.add_attendancereport %}<a href="{% url 'operations:report_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>{% translate "Record numbers" %}</a>{% endif %}
+{% endblock %}
+{% block create_button %}{% endblock %}

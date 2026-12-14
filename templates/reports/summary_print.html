@@ -1,0 +1,53 @@
+{% load ops %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}<!doctype html>
+<html lang="{{ LANG }}" dir="{{ RTL|yesno:'rtl,ltr' }}">
+<head><meta charset="utf-8"><title>{% translate "Operations summary" %} · {{ site_settings.site_name }}</title>
+<style>
+  @font-face { font-family: "Plex Arabic"; font-weight: 400; src: url("{% if pdf %}vendor/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2{% else %}{% static 'vendor/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2' %}{% endif %}"); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Plex Arabic"; font-weight: 700; src: url("{% if pdf %}vendor/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2{% else %}{% static 'vendor/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2' %}{% endif %}"); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Plex Arabic"; font-weight: 400; src: url("{% if pdf %}vendor/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2{% else %}{% static 'vendor/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2' %}{% endif %}"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: "Plex Arabic"; font-weight: 700; src: url("{% if pdf %}vendor/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2{% else %}{% static 'vendor/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2' %}{% endif %}"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @page { size: A4; margin: 14mm 12mm 16mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 9pt; color: #888; } }
+  * { box-sizing: border-box; }
+  body { font-family: "Plex Arabic", sans-serif; color: #1d2233; font-size: 10.5pt; margin: 0; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 16px; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid {{ site_settings.primary_color }}; padding-bottom: 10px; margin-bottom: 16px; }
+  header img { max-height: 42px; }
+  h1 { font-size: 17pt; margin: 0; }
+  .muted { color: #6b7389; font-size: 9pt; }
+  .kpis { display: flex; gap: 10px; margin-bottom: 16px; }
+  .kpi { flex: 1; border: 1px solid #e3e6ee; border-radius: 10px; padding: 10px 12px; }
+  .kpi b { display: block; font-size: 16pt; color: {{ site_settings.primary_color }}; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  th { background: #2b2d42; color: #fff; font-size: 9pt; padding: 6px 8px; text-align: start; }
+  td { border-bottom: 1px solid #e3e6ee; padding: 6px 8px; }
+  td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; }
+  tfoot td { font-weight: 700; background: #f0f2f7; }
+  h2 { font-size: 12pt; margin: 18px 0 8px; }
+  footer { margin-top: 20px; font-size: 8.5pt; color: #6b7389; border-top: 1px solid #e3e6ee; padding-top: 8px; display: flex; justify-content: space-between; }
+  @media print { .noprint { display: none; } .wrap { padding: 0; } }
+</style></head>
+<body><div class="wrap">
+  <header>
+    <div><h1>{% translate "Operations summary" %}</h1>
+      <div class="muted">{{ filters.date_from|date:"j F Y" }} – {{ filters.date_to|date:"j F Y" }}{% if filters.season %} · {{ filters.season }}{% endif %}{% if filters.category %} · {{ filters.category }}{% endif %}{% if filters.project %} · {{ filters.project }}{% endif %}</div></div>
+    {% if site_settings.logo_light %}<img src="{% if pdf %}{{ site_settings.logo_light.path }}{% else %}{{ site_settings.logo_light.url }}{% endif %}" alt="">{% else %}<b>{{ site_settings.site_name }}</b>{% endif %}
+  </header>
+  <div class="kpis">
+    <div class="kpi"><span class="muted">{% translate "Bookings" %}</span><b>{{ kpi.bookings|intcomma_l10n }}</b></div>
+    <div class="kpi"><span class="muted">{% translate "Check-ins" %}</span><b>{{ kpi.checked_in|intcomma_l10n }}</b></div>
+    <div class="kpi"><span class="muted">{% translate "No-show" %}</span><b>{{ kpi.no_show|intcomma_l10n }}</b></div>
+    <div class="kpi"><span class="muted">{% translate "Attendance" %}</span><b>{{ kpi.rate|percent }}</b></div>
+    <div class="kpi"><span class="muted">{% translate "Affected visitors" %}</span><b>{{ kpi.occurrences|intcomma_l10n }}</b></div>
+  </div>
+  <h2>{% translate "By project" %}</h2>
+  <table><thead><tr><th>{% translate "Project" %}</th><th class="n">{% translate "Bookings" %}</th><th class="n">{% translate "Check-ins" %}</th><th class="n">{% translate "No-show" %}</th><th class="n">{% translate "Attendance %" %}</th></tr></thead>
+    <tbody>{% for p in projects %}<tr><td>{{ p.name }}</td><td class="n">{{ p.bookings|intcomma_l10n }}</td><td class="n">{{ p.checked_in|intcomma_l10n }}</td><td class="n">{{ p.no_show|intcomma_l10n }}</td><td class="n">{{ p.rate|percent }}</td></tr>{% empty %}<tr><td colspan="5" class="muted">{% translate "No data for this period" %}</td></tr>{% endfor %}</tbody>
+    {% if projects %}<tfoot><tr><td>{% translate "Total" %}</td><td class="n">{{ kpi.bookings|intcomma_l10n }}</td><td class="n">{{ kpi.checked_in|intcomma_l10n }}</td><td class="n">{{ kpi.no_show|intcomma_l10n }}</td><td class="n">{{ kpi.rate|percent }}</td></tr></tfoot>{% endif %}
+  </table>
+  <h2>{% translate "Most frequent problems" %}</h2>
+  <table><thead><tr><th>{% translate "Category" %}</th><th class="n">{% translate "Affected visitors" %}</th></tr></thead>
+    <tbody>{% for c in issue_categories %}<tr><td>{{ c.name }}</td><td class="n">{{ c.n|intcomma_l10n }}</td></tr>{% empty %}<tr><td colspan="2" class="muted">{% translate "No issues in this period" %}</td></tr>{% endfor %}</tbody></table>
+  <p class="muted">{% translate "Open issues" %}: {{ kpi.open_issues }} · {% translate "critical" %}: {{ kpi.critical_open }}{% if kpi.avg_resolution_min is not None %} · {% translate "average resolution" %}: {{ kpi.avg_resolution_min }} {% translate "min" %}{% endif %}</p>
+  <footer><span>{{ site_settings.report_footer|default:site_settings.organization }}</span><span>{% translate "Generated" %} {{ generated_at|date:"j M Y H:i" }} · {{ generated_by }}</span></footer>
+  {% if auto_print %}<p class="noprint" style="text-align:center"><button onclick="window.print()">{% translate "Print / Save as PDF" %}</button></p><script>window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 300); });</script>{% endif %}
+</div></body></html>

@@ -1,0 +1,5 @@
+<label class="form-label" for="id_show">{% translate "Show (optional)" %}</label>
+<select name="show" id="id_show" class="form-select"{% if not shows %} disabled{% endif %}>
+  <option value="">{% if shows %}{% translate "— not related to a show —" %}{% else %}{% translate "No shows today" %}{% endif %}</option>
+  {% for s in shows %}<option value="{{ s.pk }}"{% if selected|stringformat:"s" == s.pk|stringformat:"s" %} selected{% endif %}>{{ s.start_time|time:"H:i" }} · {{ s.title }}{% if s.venue %} — {{ s.venue }}{% endif %}</option>{% endfor %}
+</select>

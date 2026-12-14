@@ -1,0 +1,32 @@
+{% load ops %}
+<div id="crud-table">
+  {% if object_list %}
+  <div class="row g-3">
+    {% for p in object_list %}
+    <div class="col-md-6 col-xxl-4">
+      <a href="{{ p.get_absolute_url }}" class="card project-card text-reset" style="--chip: {{ p.category.color }}">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="cat-chip"><i class="bi bi-{{ p.category.icon }}"></i>{{ p.category }}</span>
+            {% if p.status == "active" %}<span class="badge text-bg-success-soft">{{ p.get_status_display }}</span>{% elif p.status == "planned" %}<span class="badge text-bg-info-soft">{{ p.get_status_display }}</span>{% elif p.status == "cancelled" %}<span class="badge text-bg-danger-soft">{{ p.get_status_display }}</span>{% else %}<span class="badge text-bg-secondary-soft">{{ p.get_status_display }}</span>{% endif %}
+          </div>
+          <h2 class="h5 fw-bold mb-1">{{ p.name }}</h2>
+          <div class="small text-muted-ops mb-3"><i class="bi bi-geo-alt me-1"></i>{{ p.location|default:p.season }} · {{ p.start_date|date:"j M" }} – {{ p.end_date|date:"j M Y" }}</div>
+          <div class="d-flex gap-3 small mb-3">
+            <span title="{% translate 'supervisors' %}"><i class="bi bi-person-badge me-1"></i>{{ p.supervisors_count }}</span>
+            <span title="{% translate 'organizers' %}"><i class="bi bi-people me-1"></i>{{ p.organizers_count }}</span>
+            <span title="{% translate 'scanner devices' %}"><i class="bi bi-upc-scan me-1"></i>{{ p.scanners_count }}</span>
+            {% if p.gates_open_time %}<span title="{% translate 'gates' %}"><i class="bi bi-door-open me-1"></i>{{ p.gates_open_time|time:"H:i" }}–{{ p.gates_close_time|time:"H:i" }}</span>{% endif %}
+          </div>
+          <div class="d-flex align-items-center">
+            {% for m in p.members.all|slice:":4" %}<span class="avatar avatar-sm border border-2" style="margin-inline-start:-6px;border-color:var(--ops-surface)!important" title="{{ m.user }} — {{ m.get_role_display }}">{{ m.user.initials }}</span>{% endfor %}
+            {% if not p.members.all %}<span class="small text-muted-ops">{% translate "No team assigned" %}</span>{% endif %}
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="card mt-3">{% pagination page_obj %}</div>
+  {% else %}<div class="card">{% translate "No projects match your filters" as t %}{% include "components/empty_state.html" with icon="building" title=t %}</div>{% endif %}
+</div>

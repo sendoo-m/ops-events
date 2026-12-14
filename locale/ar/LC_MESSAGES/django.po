@@ -1,0 +1,2464 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 18:27+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: apps/accounts/apps.py:7
+msgid "Users & permissions"
+msgstr "المستخدمون والصلاحيات"
+
+#: apps/accounts/forms.py:25
+msgid "Remember me"
+msgstr "تذكرني"
+
+#: apps/accounts/forms.py:62 templates/accounts/_user_table.html:7
+#: templates/accounts/_user_table.html:20
+#: templates/accounts/permission_matrix.html:5
+#: templates/accounts/user_list.html:3
+msgid "Roles"
+msgstr "الأدوار"
+
+#: apps/accounts/forms.py:65
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: apps/accounts/forms.py:70
+msgid "Confirm password"
+msgstr "تأكيد كلمة المرور"
+
+#: apps/accounts/forms.py:107
+msgid "The two passwords do not match."
+msgstr "كلمتا المرور غير متطابقتين."
+
+#: apps/accounts/forms.py:130 apps/accounts/models.py:43
+#: apps/catalog/models.py:83 apps/core/models.py:22
+msgid "name (English)"
+msgstr "الاسم (إنجليزي)"
+
+#: apps/accounts/forms.py:132 apps/accounts/models.py:44
+#: apps/issues/models.py:86
+msgid "description"
+msgstr "الوصف"
+
+#: apps/accounts/forms.py:135 apps/accounts/models.py:45
+#: apps/catalog/models.py:40 apps/issues/models.py:28
+msgid "color"
+msgstr "اللون"
+
+#: apps/accounts/forms.py:141 apps/catalog/models.py:82 apps/core/models.py:21
+msgid "name (Arabic)"
+msgstr "الاسم (عربي)"
+
+#: apps/accounts/matrix.py:22
+msgid "roles"
+msgstr "الأدوار"
+
+#: apps/accounts/matrix.py:22
+msgid "audit log"
+msgstr "سجل التدقيق"
+
+#: apps/accounts/matrix.py:28
+msgid "View"
+msgstr "عرض"
+
+#: apps/accounts/matrix.py:28 templates/catalog/project_detail.html:51
+#: templates/catalog/project_detail.html:85 templates/core/crud/list.html:10
+#: templates/issues/issue_detail.html:38
+msgid "Add"
+msgstr "إضافة"
+
+#: apps/accounts/matrix.py:28 templates/accounts/_user_table.html:32
+#: templates/catalog/project_detail.html:14 templates/core/crud/_table.html:20
+msgid "Edit"
+msgstr "تعديل"
+
+#: apps/accounts/matrix.py:28 templates/accounts/_user_table.html:40
+#: templates/core/crud/_table.html:21
+msgid "Delete"
+msgstr "حذف"
+
+#: apps/accounts/models.py:9
+msgid "Enter a valid phone number."
+msgstr "أدخل رقم جوال صحيحًا."
+
+#: apps/accounts/models.py:13 config/settings/base.py:103
+msgid "Arabic"
+msgstr "العربية"
+
+#: apps/accounts/models.py:13 config/settings/base.py:103
+msgid "English"
+msgstr "الإنجليزية"
+
+#: apps/accounts/models.py:14 templates/auth_base.html:34
+#: templates/partials/topbar.html:26
+msgid "Automatic"
+msgstr "تلقائي"
+
+#: apps/accounts/models.py:14 templates/auth_base.html:32
+#: templates/partials/topbar.html:24
+msgid "Light"
+msgstr "فاتح"
+
+#: apps/accounts/models.py:14 templates/auth_base.html:33
+#: templates/partials/topbar.html:25
+msgid "Dark"
+msgstr "داكن"
+
+#: apps/accounts/models.py:16
+msgid "mobile"
+msgstr "الجوال"
+
+#: apps/accounts/models.py:17
+msgid "job title"
+msgstr "المسمى الوظيفي"
+
+#: apps/accounts/models.py:18 apps/issues/models.py:92
+msgid "photo"
+msgstr "الصورة"
+
+#: apps/accounts/models.py:19
+msgid "language"
+msgstr "اللغة"
+
+#: apps/accounts/models.py:20
+msgid "theme"
+msgstr "المظهر"
+
+#: apps/accounts/models.py:23 apps/catalog/models.py:154
+msgid "user"
+msgstr "مستخدم"
+
+#: apps/accounts/models.py:24 templates/accounts/role_list.html:21
+msgid "users"
+msgstr "المستخدمون"
+
+#: apps/accounts/models.py:26
+msgid "Can log in as another user"
+msgstr "يمكنه الدخول باسم مستخدم آخر"
+
+#: apps/accounts/models.py:48
+msgid "role profile"
+msgstr "ملف الدور"
+
+#: apps/accounts/models.py:49
+msgid "role profiles"
+msgstr "ملفات الأدوار"
+
+#: apps/accounts/views.py:48
+#, python-format
+msgid "Welcome back, %(name)s!"
+msgstr "مرحبًا بعودتك، %(name)s!"
+
+#: apps/accounts/views.py:74
+msgid "Your password was set. You can sign in now."
+msgstr "تم تعيين كلمة المرور. يمكنك تسجيل الدخول الآن."
+
+#: apps/accounts/views.py:84
+msgid "Your password was changed."
+msgstr "تم تغيير كلمة المرور."
+
+#: apps/accounts/views.py:93
+msgid "Profile updated."
+msgstr "تم تحديث الملف الشخصي."
+
+#: apps/accounts/views.py:98 templates/partials/topbar.html:45
+msgid "My profile"
+msgstr "ملفي الشخصي"
+
+#: apps/accounts/views.py:105 apps/accounts/views.py:314
+#: apps/catalog/views.py:21 apps/catalog/views.py:100 apps/issues/views.py:24
+#: apps/issues/views.py:364
+msgid "Search"
+msgstr "بحث"
+
+#: apps/accounts/views.py:107
+msgid "Role"
+msgstr "الدور"
+
+#: apps/accounts/views.py:109 apps/catalog/views.py:22
+#: apps/catalog/views.py:41 apps/issues/views.py:368 apps/issues/views.py:388
+#: templates/accounts/_user_table.html:23
+msgid "Active"
+msgstr "نشط"
+
+#: apps/accounts/views.py:141
+msgid "Name, username, email or mobile"
+msgstr "الاسم أو اسم المستخدم أو البريد أو الجوال"
+
+#: apps/accounts/views.py:171
+msgid "You cannot delete your own account."
+msgstr "لا يمكنك حذف حسابك."
+
+#: apps/accounts/views.py:187
+#, python-format
+msgid "Password updated for %(user)s."
+msgstr "تم تحديث كلمة المرور للمستخدم %(user)s."
+
+#: apps/accounts/views.py:194
+#, python-format
+msgid "Set password — %(user)s"
+msgstr "تعيين كلمة المرور — %(user)s"
+
+#: apps/accounts/views.py:210
+#, python-format
+msgid "%(user)s was activated."
+msgstr "تم تفعيل %(user)s."
+
+#: apps/accounts/views.py:212
+#, python-format
+msgid "%(user)s was deactivated."
+msgstr "تم إلغاء تفعيل %(user)s."
+
+#: apps/accounts/views.py:231 apps/core/navigation.py:75
+msgid "Roles & permissions"
+msgstr "الأدوار والصلاحيات"
+
+#: apps/accounts/views.py:238 templates/accounts/role_list.html:8
+msgid "Add role"
+msgstr "إضافة دور"
+
+#: apps/accounts/views.py:245
+msgid "Edit role"
+msgstr "تعديل الدور"
+
+#: apps/accounts/views.py:262 templates/accounts/role_list.html:7
+msgid "Permission matrix"
+msgstr "مصفوفة الصلاحيات"
+
+#: apps/accounts/views.py:305
+#, python-format
+msgid "Permissions updated for %(role)s."
+msgstr "تم تحديث صلاحيات %(role)s."
+
+#: apps/accounts/views.py:316 apps/accounts/views.py:340
+#: templates/accounts/_audit_table.html:6
+#: templates/accounts/_audit_table.html:11
+#: templates/accounts/_user_table.html:7
+#: templates/accounts/_user_table.html:13
+msgid "User"
+msgstr "المستخدم"
+
+#: apps/accounts/views.py:317 apps/accounts/views.py:341
+#: templates/accounts/_audit_table.html:6
+#: templates/accounts/_audit_table.html:12
+msgid "Action"
+msgstr "الإجراء"
+
+#: apps/accounts/views.py:319 apps/catalog/views.py:270
+#: apps/dashboard/views.py:33 apps/issues/views.py:43
+#: apps/operations/views.py:29
+msgid "From"
+msgstr "من"
+
+#: apps/accounts/views.py:322 apps/catalog/views.py:271
+#: apps/dashboard/views.py:34 apps/issues/views.py:46
+#: apps/operations/views.py:30
+msgid "To"
+msgstr "إلى"
+
+#: apps/accounts/views.py:337 apps/core/navigation.py:81
+msgid "Audit log"
+msgstr "سجل التدقيق"
+
+#: apps/accounts/views.py:339 apps/reports/exporters.py:184
+#: apps/reports/exporters.py:216 templates/accounts/_audit_table.html:6
+#: templates/accounts/_audit_table.html:10
+#: templates/catalog/_show_table.html:5 templates/catalog/_show_table.html:8
+#: templates/issues/_issue_table.html:12 templates/issues/_issue_table.html:20
+#: templates/issues/issue_detail.html:46 templates/issues/issue_detail.html:48
+msgid "Time"
+msgstr "الوقت"
+
+#: apps/accounts/views.py:342 templates/catalog/_show_table.html:5
+#: templates/catalog/_show_table.html:11
+msgid "Type"
+msgstr "النوع"
+
+#: apps/accounts/views.py:343 templates/accounts/_audit_table.html:6
+#: templates/accounts/_audit_table.html:13
+msgid "Record"
+msgstr "السجل"
+
+#: apps/catalog/apps.py:7
+msgid "Seasons & projects"
+msgstr "المواسم والمشاريع"
+
+#: apps/catalog/models.py:18 apps/catalog/models.py:86
+msgid "start date"
+msgstr "تاريخ البداية"
+
+#: apps/catalog/models.py:19 apps/catalog/models.py:87
+msgid "end date"
+msgstr "تاريخ النهاية"
+
+#: apps/catalog/models.py:20 apps/catalog/models.py:47
+#: apps/catalog/models.py:184 apps/issues/models.py:49
+msgid "active"
+msgstr "نشط"
+
+#: apps/catalog/models.py:21
+msgid "logo"
+msgstr "الشعار"
+
+#: apps/catalog/models.py:24 apps/catalog/models.py:77
+msgid "season"
+msgstr "موسم"
+
+#: apps/catalog/models.py:25
+msgid "seasons"
+msgstr "المواسم"
+
+#: apps/catalog/models.py:30 apps/catalog/models.py:137
+msgid "End date must be on or after the start date."
+msgstr "يجب أن يكون تاريخ النهاية في تاريخ البداية أو بعده."
+
+#: apps/catalog/models.py:36 apps/issues/models.py:26
+msgid "code"
+msgstr "الرمز"
+
+#: apps/catalog/models.py:38 apps/issues/models.py:27
+#: apps/notifications/models.py:22
+msgid "icon"
+msgstr "الأيقونة"
+
+#: apps/catalog/models.py:38
+msgid "Bootstrap icon name, e.g. music-note-beamed"
+msgstr "اسم أيقونة Bootstrap، مثل music-note-beamed"
+
+#: apps/catalog/models.py:42
+msgid "has shows"
+msgstr "يحتوي على عروض"
+
+#: apps/catalog/models.py:44
+msgid ""
+"Attendance is recorded per show (concerts, plays) instead of once per day."
+msgstr ""
+"يُسجَّل الحضور لكل عرض (الحفلات والمسرحيات) بدلًا من مرة واحدة يوميًا."
+
+#: apps/catalog/models.py:46 apps/issues/models.py:29 apps/issues/models.py:48
+msgid "order"
+msgstr "الترتيب"
+
+#: apps/catalog/models.py:50 apps/catalog/models.py:80 apps/issues/forms.py:20
+#: apps/issues/models.py:83
+msgid "category"
+msgstr "تصنيف"
+
+#: apps/catalog/models.py:51
+msgid "categories"
+msgstr "التصنيفات"
+
+#: apps/catalog/models.py:71
+msgid "Planned"
+msgstr "مخطط"
+
+#: apps/catalog/models.py:72
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#: apps/catalog/models.py:73
+msgid "Completed"
+msgstr "مكتمل"
+
+#: apps/catalog/models.py:74 templates/catalog/_show_table.html:9
+#: templates/catalog/project_detail.html:67
+msgid "Cancelled"
+msgstr "ملغى"
+
+#: apps/catalog/models.py:84
+msgid "location (Arabic)"
+msgstr "الموقع (عربي)"
+
+#: apps/catalog/models.py:85
+msgid "location (English)"
+msgstr "الموقع (إنجليزي)"
+
+#: apps/catalog/models.py:88 apps/issues/models.py:90
+#: apps/operations/models.py:53
+msgid "status"
+msgstr "الحالة"
+
+#: apps/catalog/models.py:91
+msgid "project managers"
+msgstr "مديرو المشروع"
+
+#: apps/catalog/models.py:92 templates/catalog/_project_cards.html:16
+#: templates/operations/report_detail.html:25
+msgid "supervisors"
+msgstr "المشرفون"
+
+#: apps/catalog/models.py:93 templates/catalog/_project_cards.html:17
+#: templates/operations/report_detail.html:25
+msgid "organizers"
+msgstr "المنظمون"
+
+#: apps/catalog/models.py:94 templates/catalog/_project_cards.html:18
+msgid "scanner devices"
+msgstr "أجهزة مسح التذاكر"
+
+#: apps/catalog/models.py:97
+msgid "gates open"
+msgstr "فتح البوابات"
+
+#: apps/catalog/models.py:98
+msgid "gates close"
+msgstr "إغلاق البوابات"
+
+#: apps/catalog/models.py:99
+msgid "staff check-in"
+msgstr "دخول الطاقم"
+
+#: apps/catalog/models.py:100
+msgid "staff check-out"
+msgstr "خروج الطاقم"
+
+#: apps/catalog/models.py:102 apps/issues/models.py:169
+#: apps/operations/models.py:52
+msgid "notes"
+msgstr "ملاحظات"
+
+#: apps/catalog/models.py:107 apps/catalog/models.py:151
+#: apps/catalog/models.py:181 apps/catalog/models.py:198
+#: apps/issues/models.py:77 apps/operations/models.py:37
+msgid "project"
+msgstr "مشروع"
+
+#: apps/catalog/models.py:108 templates/catalog/_category_table.html:12
+msgid "projects"
+msgstr "المشاريع"
+
+#: apps/catalog/models.py:110
+msgid "Can see all projects"
+msgstr "يمكنه عرض جميع المشاريع"
+
+#: apps/catalog/models.py:145
+msgid "Project manager"
+msgstr "مدير المشروع"
+
+#: apps/catalog/models.py:146
+msgid "Supervisor"
+msgstr "مشرف"
+
+#: apps/catalog/models.py:147
+msgid "Organizer"
+msgstr "منظم"
+
+#: apps/catalog/models.py:148
+msgid "Viewer"
+msgstr "مشاهد"
+
+#: apps/catalog/models.py:156
+msgid "role in project"
+msgstr "الدور في المشروع"
+
+#: apps/catalog/models.py:159
+msgid "project member"
+msgstr "عضو المشروع"
+
+#: apps/catalog/models.py:160
+msgid "project team"
+msgstr "فريق المشروع"
+
+#: apps/catalog/models.py:183 templates/catalog/project_detail.html:78
+msgid "capacity"
+msgstr "السعة"
+
+#: apps/catalog/models.py:189 apps/catalog/models.py:201
+msgid "venue"
+msgstr "المسرح"
+
+#: apps/catalog/models.py:190
+msgid "venues"
+msgstr "المسارح"
+
+#: apps/catalog/models.py:205
+msgid "type"
+msgstr "النوع"
+
+#: apps/catalog/models.py:210
+msgid "Concert, play … Leave empty to use the project category."
+msgstr "حفلة، مسرحية … اتركه فارغًا لاستخدام تصنيف المشروع."
+
+#: apps/catalog/models.py:212
+msgid "title (Arabic)"
+msgstr "العنوان (عربي)"
+
+#: apps/catalog/models.py:213
+msgid "title (English)"
+msgstr "العنوان (إنجليزي)"
+
+#: apps/catalog/models.py:214 apps/operations/models.py:47
+msgid "date"
+msgstr "التاريخ"
+
+#: apps/catalog/models.py:215
+msgid "start time"
+msgstr "وقت البداية"
+
+#: apps/catalog/models.py:216
+msgid "end time"
+msgstr "وقت النهاية"
+
+#: apps/catalog/models.py:217
+msgid "cancelled"
+msgstr "ملغى"
+
+#: apps/catalog/models.py:222 apps/issues/models.py:80
+#: apps/operations/models.py:41
+msgid "show"
+msgstr "عرض"
+
+#: apps/catalog/models.py:223 templates/catalog/project_detail.html:78
+msgid "shows"
+msgstr "العروض"
+
+#: apps/catalog/models.py:240
+msgid "This venue belongs to another project."
+msgstr "هذا المسرح يتبع مشروعًا آخر."
+
+#: apps/catalog/views.py:37 apps/issues/views.py:336 apps/issues/views.py:384
+msgid "Name"
+msgstr "الاسم"
+
+#: apps/catalog/views.py:38
+msgid "Start"
+msgstr "البداية"
+
+#: apps/catalog/views.py:39
+msgid "End"
+msgstr "النهاية"
+
+#: apps/catalog/views.py:40 apps/core/navigation.py:52
+#: templates/catalog/project_detail.html:7 templates/dashboard/_body.html:29
+msgid "Projects"
+msgstr "المشاريع"
+
+#: apps/catalog/views.py:101 apps/dashboard/views.py:27
+#: apps/issues/views.py:26 apps/operations/views.py:23
+#: apps/reports/exporters.py:91
+msgid "Season"
+msgstr "الموسم"
+
+#: apps/catalog/views.py:103 apps/dashboard/views.py:29
+#: apps/operations/views.py:26 apps/reports/exporters.py:92
+#: apps/reports/exporters.py:129 apps/reports/exporters.py:187
+#: apps/reports/exporters.py:207 apps/reports/exporters.py:218
+#: templates/reports/summary_print.html:48
+msgid "Category"
+msgstr "التصنيف"
+
+#: apps/catalog/views.py:105 apps/issues/views.py:41
+#: apps/operations/views.py:32 apps/reports/exporters.py:136
+#: apps/reports/exporters.py:190 templates/accounts/_user_table.html:8
+#: templates/accounts/_user_table.html:23
+#: templates/issues/_issue_table.html:12 templates/issues/_issue_table.html:19
+#: templates/issues/issue_detail.html:66
+#: templates/operations/_report_table.html:15
+#: templates/operations/_report_table.html:26
+#: templates/operations/report_detail.html:22
+msgid "Status"
+msgstr "الحالة"
+
+#: apps/catalog/views.py:126
+msgid "Project name or location"
+msgstr "اسم المشروع أو الموقع"
+
+#: apps/catalog/views.py:204
+#, python-format
+msgid "%(user)s was added to the team."
+msgstr "تمت إضافة %(user)s إلى الفريق."
+
+#: apps/catalog/views.py:206
+#, python-format
+msgid "Could not add the member: %(errors)s"
+msgstr "تعذّرت إضافة العضو: %(errors)s"
+
+#: apps/catalog/views.py:217
+#, python-format
+msgid "%(user)s was removed from the team."
+msgstr "تمت إزالة %(user)s من الفريق."
+
+#: apps/catalog/views.py:231
+#, python-format
+msgid "Venue “%(venue)s” added."
+msgstr "تمت إضافة المسرح «%(venue)s»."
+
+#: apps/catalog/views.py:233
+#, python-format
+msgid "Could not add the venue: %(errors)s"
+msgstr "تعذّرت إضافة المسرح: %(errors)s"
+
+#: apps/catalog/views.py:246
+msgid "This venue has shows. Deactivate it instead of deleting."
+msgstr "هذا المسرح مرتبط بعروض. ألغِ تفعيله بدلًا من حذفه."
+
+#: apps/catalog/views.py:249
+msgid "Venue deleted."
+msgstr "تم حذف المسرح."
+
+#: apps/catalog/views.py:253 apps/core/crud.py:135
+msgid "Changes saved."
+msgstr "تم حفظ التغييرات."
+
+#: apps/catalog/views.py:260
+#, python-format
+msgid "Edit venue — %(venue)s"
+msgstr "تعديل المسرح — %(venue)s"
+
+#: apps/catalog/views.py:272 apps/reports/exporters.py:131
+#: templates/catalog/_show_table.html:5 templates/catalog/_show_table.html:10
+msgid "Venue"
+msgstr "المسرح"
+
+#: apps/catalog/views.py:318
+#, python-format
+msgid "Shows — %(project)s"
+msgstr "العروض — %(project)s"
+
+#: apps/core/apps.py:7
+msgid "System"
+msgstr "النظام"
+
+#: apps/core/crud.py:82
+msgid "Search…"
+msgstr "بحث…"
+
+#: apps/core/crud.py:127
+msgid "Saved successfully."
+msgstr "تم الحفظ بنجاح."
+
+#: apps/core/crud.py:130
+#, python-format
+msgid "Add %(name)s"
+msgstr "إضافة %(name)s"
+
+#: apps/core/crud.py:138
+#, python-format
+msgid "Edit %(name)s"
+msgstr "تعديل %(name)s"
+
+#: apps/core/crud.py:167
+#, python-format
+msgid ""
+"“%(obj)s” cannot be deleted because other records depend on it. Deactivate "
+"it instead."
+msgstr ""
+"لا يمكن حذف «%(obj)s» لوجود سجلات أخرى مرتبطة به. ألغِ تفعيله بدلًا من ذلك."
+
+#: apps/core/crud.py:171
+#, python-format
+msgid "“%(obj)s” was deleted."
+msgstr "تم حذف «%(obj)s»."
+
+#: apps/core/models.py:11 apps/notifications/models.py:25
+msgid "created at"
+msgstr "تاريخ الإنشاء"
+
+#: apps/core/models.py:12
+msgid "updated at"
+msgstr "تاريخ التحديث"
+
+#: apps/core/models.py:50
+msgid "system name (Arabic)"
+msgstr "اسم النظام (عربي)"
+
+#: apps/core/models.py:51
+msgid "system name (English)"
+msgstr "اسم النظام (إنجليزي)"
+
+#: apps/core/models.py:52
+msgid "organization (Arabic)"
+msgstr "الجهة (عربي)"
+
+#: apps/core/models.py:53
+msgid "organization (English)"
+msgstr "الجهة (إنجليزي)"
+
+#: apps/core/models.py:55
+msgid "logo (light mode)"
+msgstr "الشعار (الوضع الفاتح)"
+
+#: apps/core/models.py:58
+msgid "logo (dark mode)"
+msgstr "الشعار (الوضع الداكن)"
+
+#: apps/core/models.py:62
+msgid "Optional. Falls back to the light logo."
+msgstr "اختياري. يُستخدم شعار الوضع الفاتح في حال عدم توفره."
+
+#: apps/core/models.py:64
+msgid "favicon"
+msgstr "أيقونة الموقع"
+
+#: apps/core/models.py:66
+msgid "primary color"
+msgstr "اللون الأساسي"
+
+#: apps/core/models.py:69
+msgid "Use a hex color such as #6d4aff."
+msgstr "استخدم لونًا بصيغة hex مثل #6d4aff."
+
+#: apps/core/models.py:71
+msgid "support email"
+msgstr "البريد الإلكتروني للدعم"
+
+#: apps/core/models.py:72
+msgid "report footer (Arabic)"
+msgstr "تذييل التقرير (عربي)"
+
+#: apps/core/models.py:73
+msgid "report footer (English)"
+msgstr "تذييل التقرير (إنجليزي)"
+
+#: apps/core/models.py:77 apps/core/models.py:78
+msgid "system settings"
+msgstr "إعدادات النظام"
+
+#: apps/core/models.py:81 apps/core/navigation.py:87 apps/core/views.py:63
+msgid "System settings"
+msgstr "إعدادات النظام"
+
+#: apps/core/navigation.py:8 templates/catalog/project_detail.html:26
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#: apps/core/navigation.py:10 apps/dashboard/apps.py:7
+#: apps/dashboard/views.py:118
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#: apps/core/navigation.py:14
+msgid "Operations"
+msgstr "التشغيل"
+
+#: apps/core/navigation.py:17 templates/operations/missing.html:4
+#: templates/operations/report_detail.html:7
+msgid "Attendance reports"
+msgstr "تقارير الحضور"
+
+#: apps/core/navigation.py:23 apps/issues/apps.py:7 apps/issues/views.py:387
+#: apps/reports/exporters.py:181 templates/auth_base.html:15
+#: templates/issues/_issue_table.html:4 templates/issues/issue_detail.html:5
+#: templates/partials/bottom_nav.html:13
+msgid "Issues"
+msgstr "المشكلات"
+
+#: apps/core/navigation.py:29 apps/reports/apps.py:7 apps/reports/views.py:67
+msgid "Reports & exports"
+msgstr "التقارير والتصدير"
+
+#: apps/core/navigation.py:37
+msgid "Setup"
+msgstr "الإعداد"
+
+#: apps/core/navigation.py:40
+msgid "Seasons"
+msgstr "المواسم"
+
+#: apps/core/navigation.py:46 apps/issues/views.py:339
+#: templates/issues/issue_list.html:4
+msgid "Categories"
+msgstr "التصنيفات"
+
+#: apps/core/navigation.py:58
+msgid "Issue categories"
+msgstr "تصنيفات المشكلات"
+
+#: apps/core/navigation.py:66
+msgid "Administration"
+msgstr "الإدارة"
+
+#: apps/core/navigation.py:69
+msgid "Users"
+msgstr "المستخدمون"
+
+#: apps/core/templatetags/ops.py:68
+msgid "Yes"
+msgstr "نعم"
+
+#: apps/core/templatetags/ops.py:69
+msgid "No"
+msgstr "لا"
+
+#: apps/core/views.py:61
+msgid "System settings updated."
+msgstr "تم تحديث إعدادات النظام."
+
+#: apps/dashboard/views.py:18
+msgid "Today"
+msgstr "اليوم"
+
+#: apps/dashboard/views.py:19
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+#: apps/dashboard/views.py:20
+msgid "Last 14 days"
+msgstr "آخر 14 يوماً"
+
+#: apps/dashboard/views.py:21
+msgid "Last 30 days"
+msgstr "آخر 30 يوماً"
+
+#: apps/dashboard/views.py:22
+msgid "Whole season"
+msgstr "الموسم كاملاً"
+
+#: apps/dashboard/views.py:31 apps/issues/views.py:33
+#: apps/operations/views.py:28 apps/reports/exporters.py:93
+#: apps/reports/exporters.py:128 apps/reports/exporters.py:185
+#: apps/reports/exporters.py:217 templates/catalog/project_form.html:8
+#: templates/issues/_issue_table.html:12 templates/issues/_issue_table.html:16
+#: templates/reports/_summary_table.html:3
+#: templates/reports/summary_print.html:43
+msgid "Project"
+msgstr "المشروع"
+
+#: apps/dashboard/views.py:32 templates/dashboard/home.html:18
+msgid "Period"
+msgstr "الفترة"
+
+#: apps/dashboard/views.py:74 apps/reports/exporters.py:95
+#: apps/reports/exporters.py:132 templates/operations/_report_table.html:4
+#: templates/operations/_report_table.html:15
+#: templates/operations/_report_table.html:22
+#: templates/operations/report_detail.html:16
+#: templates/reports/_summary_table.html:3
+#: templates/reports/summary_print.html:36
+#: templates/reports/summary_print.html:43
+msgid "Bookings"
+msgstr "الحجوزات"
+
+#: apps/dashboard/views.py:75 apps/reports/exporters.py:96
+#: apps/reports/exporters.py:133 templates/operations/_report_table.html:5
+#: templates/operations/_report_table.html:15
+#: templates/operations/_report_table.html:23
+#: templates/operations/report_detail.html:17
+#: templates/reports/_summary_table.html:3
+#: templates/reports/summary_print.html:37
+#: templates/reports/summary_print.html:43
+msgid "Check-ins"
+msgstr "الحضور"
+
+#: apps/dashboard/views.py:76 apps/reports/exporters.py:98
+#: apps/reports/exporters.py:135
+msgid "Attendance %"
+msgstr "نسبة الحضور %"
+
+#: apps/dashboard/views.py:77 apps/reports/exporters.py:191
+#: apps/reports/exporters.py:207 templates/issues/issue_detail.html:43
+msgid "Occurrences"
+msgstr "التكرارات"
+
+#: apps/dashboard/views.py:78
+msgid "Mon"
+msgstr "الإثنين"
+
+#: apps/dashboard/views.py:78
+msgid "Tue"
+msgstr "الثلاثاء"
+
+#: apps/dashboard/views.py:78
+msgid "Wed"
+msgstr "الأربعاء"
+
+#: apps/dashboard/views.py:78
+msgid "Thu"
+msgstr "الخميس"
+
+#: apps/dashboard/views.py:78
+msgid "Fri"
+msgstr "الجمعة"
+
+#: apps/dashboard/views.py:78
+msgid "Sat"
+msgstr "السبت"
+
+#: apps/dashboard/views.py:78
+msgid "Sun"
+msgstr "الأحد"
+
+#: apps/dashboard/views.py:79 templates/reports/_summary_table.html:5
+#: templates/reports/summary_print.html:44
+msgid "No data for this period"
+msgstr "لا توجد بيانات لهذه الفترة"
+
+#: apps/issues/forms.py:23
+msgid "number of affected visitors"
+msgstr "عدد الزوار المتأثرين"
+
+#: apps/issues/forms.py:27
+msgid "Each visitor is recorded as a separate occurrence."
+msgstr "يُسجَّل كل زائر كتكرار مستقل."
+
+#: apps/issues/forms.py:29 apps/issues/models.py:163
+msgid "visitor name"
+msgstr "اسم الزائر"
+
+#: apps/issues/forms.py:30 apps/issues/models.py:164
+msgid "visitor email"
+msgstr "البريد الإلكتروني للزائر"
+
+#: apps/issues/forms.py:32 apps/issues/models.py:166
+msgid "visitor mobile"
+msgstr "جوال الزائر"
+
+#: apps/issues/forms.py:37 apps/issues/models.py:168
+msgid "booking / ticket number"
+msgstr "رقم الحجز / التذكرة"
+
+#: apps/issues/forms.py:85
+msgid "This show does not belong to the selected project."
+msgstr "هذا العرض لا يتبع المشروع المحدد."
+
+#: apps/issues/forms.py:97
+msgid ""
+"Visitor details can be attached to one visitor at a time. Set the count to 1"
+" or clear them."
+msgstr ""
+"يمكن إرفاق بيانات زائر واحد فقط في كل مرة. اجعل العدد 1 أو امسح البيانات."
+
+#: apps/issues/forms.py:111
+msgid "how many visitors"
+msgstr "عدد الزوار"
+
+#: apps/issues/forms.py:115
+msgid "Leave 1 to record visitor details."
+msgstr "اترك القيمة 1 لتسجيل بيانات الزائر."
+
+#: apps/issues/forms.py:128
+msgid "Visitor details can be attached to one visitor at a time."
+msgstr "يمكن إرفاق بيانات زائر واحد فقط في كل مرة."
+
+#: apps/issues/forms.py:147
+msgid "Describe how the issue was solved."
+msgstr "صف كيف تم حل المشكلة."
+
+#: apps/issues/models.py:14
+msgid "Low"
+msgstr "منخفضة"
+
+#: apps/issues/models.py:15
+msgid "Medium"
+msgstr "متوسطة"
+
+#: apps/issues/models.py:16
+msgid "High"
+msgstr "عالية"
+
+#: apps/issues/models.py:17
+msgid "Critical"
+msgstr "حرجة"
+
+#: apps/issues/models.py:32 apps/issues/models.py:41
+msgid "issue type"
+msgstr "نوع المشكلة"
+
+#: apps/issues/models.py:33
+msgid "issue types"
+msgstr "أنواع المشكلات"
+
+#: apps/issues/models.py:43
+msgid "suggested solution (Arabic)"
+msgstr "الحل المقترح (عربي)"
+
+#: apps/issues/models.py:44
+msgid "suggested solution (English)"
+msgstr "الحل المقترح (إنجليزي)"
+
+#: apps/issues/models.py:46
+msgid "default priority"
+msgstr "الأولوية الافتراضية"
+
+#: apps/issues/models.py:52
+msgid "issue category"
+msgstr "فئة المشكلة"
+
+#: apps/issues/models.py:53
+msgid "issue categories"
+msgstr "فئات المشكلات"
+
+#: apps/issues/models.py:71 templates/issues/_issue_table.html:6
+#: templates/reports/index.html:30
+msgid "Open"
+msgstr "مفتوحة"
+
+#: apps/issues/models.py:72
+msgid "In progress"
+msgstr "قيد المعالجة"
+
+#: apps/issues/models.py:73 templates/issues/issue_detail.html:70
+msgid "Resolved"
+msgstr "تم الحل"
+
+#: apps/issues/models.py:74
+msgid "Closed"
+msgstr "مغلقة"
+
+#: apps/issues/models.py:85 apps/notifications/models.py:19
+msgid "title"
+msgstr "العنوان"
+
+#: apps/issues/models.py:88
+msgid "priority"
+msgstr "الأولوية"
+
+#: apps/issues/models.py:91
+msgid "first occurred at"
+msgstr "وقت أول حدوث"
+
+#: apps/issues/models.py:94
+msgid "reported by"
+msgstr "أبلغ عنها"
+
+#: apps/issues/models.py:98
+msgid "assigned to"
+msgstr "مسندة إلى"
+
+#: apps/issues/models.py:104
+msgid "resolution"
+msgstr "الحل"
+
+#: apps/issues/models.py:105
+msgid "resolved at"
+msgstr "وقت الحل"
+
+#: apps/issues/models.py:108
+msgid "resolved by"
+msgstr "تم الحل بواسطة"
+
+#: apps/issues/models.py:118 apps/issues/models.py:160
+msgid "issue"
+msgstr "مشكلة"
+
+#: apps/issues/models.py:119
+msgid "issues"
+msgstr "المشكلات"
+
+#: apps/issues/models.py:121
+msgid "Can see visitors' personal data"
+msgstr "يمكنه الاطلاع على البيانات الشخصية للزوار"
+
+#: apps/issues/models.py:162
+msgid "time"
+msgstr "الوقت"
+
+#: apps/issues/models.py:171
+msgid "recorded by"
+msgstr "سُجّل بواسطة"
+
+#: apps/issues/models.py:175
+msgid "occurrence"
+msgstr "تكرار"
+
+#: apps/issues/models.py:176
+msgid "occurrences"
+msgstr "التكرارات"
+
+#: apps/issues/views.py:31
+msgid "Project category"
+msgstr "تصنيف المشروع"
+
+#: apps/issues/views.py:35 apps/issues/views.py:366 apps/issues/views.py:385
+#: apps/reports/exporters.py:186
+msgid "Issue type"
+msgstr "نوع المشكلة"
+
+#: apps/issues/views.py:38
+msgid "Issue category"
+msgstr "فئة المشكلة"
+
+#: apps/issues/views.py:40 apps/reports/exporters.py:189
+#: templates/issues/_issue_table.html:12 templates/issues/_issue_table.html:17
+msgid "Priority"
+msgstr "الأولوية"
+
+#: apps/issues/views.py:48
+msgid "Open only"
+msgstr "المفتوحة فقط"
+
+#: apps/issues/views.py:77
+msgid "Title, description or booking number"
+msgstr "العنوان أو الوصف أو رقم الحجز"
+
+#: apps/issues/views.py:109
+#, python-format
+msgid "%(severity)s issue at %(project)s"
+msgstr "مشكلة %(severity)s في %(project)s"
+
+#: apps/issues/views.py:112
+#, python-format
+msgid "%(title)s — %(count)s visitor(s)"
+msgstr "%(title)s — %(count)s زائر/زوار"
+
+#: apps/issues/views.py:127 templates/catalog/project_detail.html:13
+#: templates/dashboard/home.html:10 templates/issues/issue_list.html:5
+#: templates/partials/bottom_nav.html:10 templates/partials/sidebar.html:22
+msgid "Log an issue"
+msgstr "تسجيل مشكلة"
+
+#: apps/issues/views.py:168
+#, python-format
+msgid "Issue logged with %(count)s occurrence(s)."
+msgstr "تم تسجيل المشكلة مع %(count)s تكرار/تكرارات."
+
+#: apps/issues/views.py:242
+msgid "The issue was reopened because it happened again."
+msgstr "أُعيد فتح المشكلة لأنها تكررت."
+
+#: apps/issues/views.py:245
+#, python-format
+msgid "%(count)s occurrence(s) added. Total: %(total)s."
+msgstr "تمت إضافة %(count)s تكرار/تكرارات. الإجمالي: %(total)s."
+
+#: apps/issues/views.py:248
+#, python-format
+msgid "Please check the visitor details: %(e)s"
+msgstr "يرجى التحقق من بيانات الزائر: %(e)s"
+
+#: apps/issues/views.py:262
+#, python-format
+msgid "Occurrence added. Total: %(total)s."
+msgstr "تمت إضافة التكرار. الإجمالي: %(total)s."
+
+#: apps/issues/views.py:272
+msgid "Occurrence removed."
+msgstr "تم حذف التكرار."
+
+#: apps/issues/views.py:296
+msgid "An issue was assigned to you"
+msgstr "تم إسناد مشكلة إليك"
+
+#: apps/issues/views.py:302
+msgid "Issue updated."
+msgstr "تم تحديث المشكلة."
+
+#: apps/issues/views.py:337
+msgid "Code"
+msgstr "الرمز"
+
+#: apps/issues/views.py:338
+msgid "Color"
+msgstr "اللون"
+
+#: apps/issues/views.py:386
+msgid "Default priority"
+msgstr "الأولوية الافتراضية"
+
+#: apps/notifications/apps.py:7 apps/notifications/views.py:30
+#: templates/notifications/_bell.html:1 templates/notifications/_bell.html:7
+#: templates/partials/topbar.html:32 templates/partials/topbar.html:47
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: apps/notifications/models.py:8
+msgid "Information"
+msgstr "معلومات"
+
+#: apps/notifications/models.py:9
+msgid "Success"
+msgstr "نجاح"
+
+#: apps/notifications/models.py:10
+msgid "Warning"
+msgstr "تحذير"
+
+#: apps/notifications/models.py:11
+msgid "Urgent"
+msgstr "عاجل"
+
+#: apps/notifications/models.py:17
+msgid "recipient"
+msgstr "المستلم"
+
+#: apps/notifications/models.py:20
+msgid "message"
+msgstr "الرسالة"
+
+#: apps/notifications/models.py:21
+msgid "link"
+msgstr "الرابط"
+
+#: apps/notifications/models.py:23
+msgid "level"
+msgstr "المستوى"
+
+#: apps/notifications/models.py:24
+msgid "read"
+msgstr "مقروء"
+
+#: apps/notifications/models.py:28
+msgid "notification"
+msgstr "إشعار"
+
+#: apps/notifications/models.py:29
+msgid "notifications"
+msgstr "الإشعارات"
+
+#: apps/operations/apps.py:7
+msgid "Daily operations"
+msgstr "العمليات اليومية"
+
+#: apps/operations/forms.py:44
+msgid "You cannot record numbers for a future date."
+msgstr "لا يمكن تسجيل أرقام لتاريخ مستقبلي."
+
+#: apps/operations/forms.py:55
+#, python-format
+msgid ""
+"Check-ins (%(c)s) cannot exceed bookings (%(b)s). All bookings are online "
+"only."
+msgstr ""
+"لا يمكن أن يتجاوز الحضور (%(c)s) عدد الحجوزات (%(b)s). جميع الحجوزات "
+"إلكترونية فقط."
+
+#: apps/operations/forms.py:63
+#, python-format
+msgid "The project runs from %(start)s to %(end)s."
+msgstr "يمتد المشروع من %(start)s إلى %(end)s."
+
+#: apps/operations/forms.py:69
+msgid "This show does not belong to the selected project and date."
+msgstr "هذا العرض لا يتبع المشروع والتاريخ المحددين."
+
+#: apps/operations/forms.py:73
+msgid ""
+"This project has shows on this date. Record the numbers for each show "
+"separately."
+msgstr "لدى هذا المشروع عروض في هذا التاريخ. سجّل الأرقام لكل عرض على حدة."
+
+#: apps/operations/forms.py:81
+msgid "Numbers for this show were already submitted."
+msgstr "تم إرسال أرقام هذا العرض مسبقًا."
+
+#: apps/operations/forms.py:83
+msgid "Numbers for this project and date were already submitted."
+msgstr "تم إرسال أرقام هذا المشروع وهذا التاريخ مسبقًا."
+
+#: apps/operations/models.py:33
+msgid "Submitted"
+msgstr "مُرسل"
+
+#: apps/operations/models.py:34
+msgid "Approved"
+msgstr "معتمد"
+
+#: apps/operations/models.py:48
+msgid "total bookings"
+msgstr "إجمالي الحجوزات"
+
+#: apps/operations/models.py:50
+msgid "total check-ins"
+msgstr "إجمالي الحضور"
+
+#: apps/operations/models.py:50
+msgid "Visitors whose ticket QR code was scanned at the gate."
+msgstr "الزوار الذين تم مسح رمز QR الخاص بتذاكرهم عند البوابة."
+
+#: apps/operations/models.py:56
+msgid "submitted by"
+msgstr "أُرسل بواسطة"
+
+#: apps/operations/models.py:62
+msgid "approved by"
+msgstr "اُعتمد بواسطة"
+
+#: apps/operations/models.py:68
+msgid "approved at"
+msgstr "وقت الاعتماد"
+
+#: apps/operations/models.py:73
+msgid "attendance report"
+msgstr "تقرير الحضور"
+
+#: apps/operations/models.py:74
+msgid "attendance reports"
+msgstr "تقارير الحضور"
+
+#: apps/operations/models.py:76
+msgid "Can approve attendance reports"
+msgstr "يمكنه اعتماد تقارير الحضور"
+
+#: apps/operations/views.py:74
+msgid "Today's numbers were submitted. Thank you!"
+msgstr "تم إرسال أرقام اليوم. شكراً لك!"
+
+#: apps/operations/views.py:77
+msgid "Record daily numbers"
+msgstr "تسجيل الأرقام اليومية"
+
+#: apps/operations/views.py:149
+msgid "Report approved."
+msgstr "تم اعتماد التقرير."
+
+#: apps/operations/views.py:161
+#, python-format
+msgid "%(count)s reports approved."
+msgstr "تم اعتماد %(count)s تقرير/تقارير."
+
+#: apps/operations/views.py:163
+msgid "No reports were selected."
+msgstr "لم يتم تحديد أي تقارير."
+
+#: apps/operations/views.py:194
+msgid "Missing daily numbers"
+msgstr "الأرقام اليومية الناقصة"
+
+#: apps/reports/exporters.py:89
+msgid "Summary by project"
+msgstr "ملخص حسب المشروع"
+
+#: apps/reports/exporters.py:94 templates/core/settings.html:25
+msgid "Reports"
+msgstr "التقارير"
+
+#: apps/reports/exporters.py:97 apps/reports/exporters.py:134
+#: templates/dashboard/_body.html:12 templates/operations/_report_table.html:6
+#: templates/operations/_report_table.html:15
+#: templates/operations/_report_table.html:24
+#: templates/operations/report_detail.html:18
+#: templates/operations/report_form.html:31
+#: templates/reports/_summary_table.html:3
+#: templates/reports/summary_print.html:38
+#: templates/reports/summary_print.html:43
+msgid "No-show"
+msgstr "لم يحضر"
+
+#: apps/reports/exporters.py:101 apps/reports/exporters.py:198
+#: templates/reports/_summary_table.html:6
+#: templates/reports/summary_print.html:45
+msgid "Total"
+msgstr "الإجمالي"
+
+#: apps/reports/exporters.py:125
+msgid "Daily details"
+msgstr "التفاصيل اليومية"
+
+#: apps/reports/exporters.py:127 templates/catalog/_show_table.html:5
+#: templates/catalog/_show_table.html:7
+#: templates/operations/_report_table.html:15
+#: templates/operations/_report_table.html:19
+msgid "Date"
+msgstr "التاريخ"
+
+#: apps/reports/exporters.py:130 templates/catalog/_show_table.html:5
+#: templates/catalog/_show_table.html:9
+#: templates/operations/_show_field.html:2
+msgid "Show"
+msgstr "العرض"
+
+#: apps/reports/exporters.py:137 templates/operations/_report_table.html:15
+#: templates/operations/_report_table.html:27
+#: templates/operations/report_detail.html:23
+msgid "Submitted by"
+msgstr "أُرسل بواسطة"
+
+#: apps/reports/exporters.py:138
+msgid "Submitted at"
+msgstr "وقت الإرسال"
+
+#: apps/reports/exporters.py:139 apps/reports/exporters.py:223
+#: templates/catalog/project_detail.html:102
+#: templates/issues/issue_detail.html:46 templates/issues/issue_detail.html:51
+#: templates/operations/report_detail.html:26
+msgid "Notes"
+msgstr "ملاحظات"
+
+#: apps/reports/exporters.py:183
+msgid "No."
+msgstr "م"
+
+#: apps/reports/exporters.py:188
+msgid "Title"
+msgstr "العنوان"
+
+#: apps/reports/exporters.py:192 templates/issues/issue_detail.html:68
+msgid "Reported by"
+msgstr "أبلغ عنها"
+
+#: apps/reports/exporters.py:193 templates/issues/issue_detail.html:69
+msgid "Assigned to"
+msgstr "مسندة إلى"
+
+#: apps/reports/exporters.py:194
+msgid "Minutes to resolve"
+msgstr "دقائق الحل"
+
+#: apps/reports/exporters.py:195 templates/issues/issue_detail.html:73
+msgid "Resolution"
+msgstr "الحل"
+
+#: apps/reports/exporters.py:207
+msgid "By category"
+msgstr "حسب التصنيف"
+
+#: apps/reports/exporters.py:213 templates/issues/_issue_table.html:12
+#: templates/issues/_issue_table.html:18
+msgid "Visitors"
+msgstr "الزوار"
+
+#: apps/reports/exporters.py:215
+msgid "Issue no."
+msgstr "رقم المشكلة"
+
+#: apps/reports/exporters.py:219
+msgid "Visitor name"
+msgstr "اسم الزائر"
+
+#: apps/reports/exporters.py:220
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: apps/reports/exporters.py:221 templates/accounts/_user_table.html:7
+#: templates/accounts/_user_table.html:21
+#: templates/catalog/project_detail.html:36
+#: templates/catalog/project_detail.html:40
+msgid "Mobile"
+msgstr "الجوال"
+
+#: apps/reports/exporters.py:222 templates/issues/issue_detail.html:46
+#: templates/issues/issue_detail.html:50
+msgid "Booking no."
+msgstr "رقم الحجز"
+
+#: apps/reports/exporters.py:224 templates/issues/issue_detail.html:46
+#: templates/issues/issue_detail.html:52
+msgid "Recorded by"
+msgstr "سُجّل بواسطة"
+
+#: apps/reports/models.py:11
+msgid "report"
+msgstr "تقرير"
+
+#: apps/reports/models.py:12 templates/dashboard/_body.html:9
+msgid "reports"
+msgstr "التقارير"
+
+#: apps/reports/models.py:13
+msgid "Can view and export reports"
+msgstr "يمكنه عرض التقارير وتصديرها"
+
+#: templates/accounts/_audit_table.html:6
+#: templates/accounts/_audit_table.html:14
+msgid "Changes"
+msgstr "التغييرات"
+
+#: templates/accounts/_audit_table.html:23
+msgid "No entries"
+msgstr "لا توجد سجلات"
+
+#: templates/accounts/_user_table.html:8
+#: templates/accounts/_user_table.html:22
+msgid "Last sign-in"
+msgstr "آخر تسجيل دخول"
+
+#: templates/accounts/_user_table.html:8 templates/core/crud/_table.html:8
+msgid "Actions"
+msgstr "الإجراءات"
+
+#: templates/accounts/_user_table.html:16
+msgid "Superuser"
+msgstr "مدير أعلى"
+
+#: templates/accounts/_user_table.html:22
+msgid "Never"
+msgstr "أبدًا"
+
+#: templates/accounts/_user_table.html:23
+#: templates/catalog/_category_table.html:11
+#: templates/catalog/project_detail.html:77
+msgid "Inactive"
+msgstr "غير نشط"
+
+#: templates/accounts/_user_table.html:28
+msgid "Login as"
+msgstr "الدخول باسم"
+
+#: templates/accounts/_user_table.html:34
+#: templates/partials/bottom_nav.html:15
+msgid "More"
+msgstr "المزيد"
+
+#: templates/accounts/_user_table.html:36
+msgid "Set password"
+msgstr "تعيين كلمة المرور"
+
+#: templates/accounts/_user_table.html:39
+msgid "Deactivate"
+msgstr "إلغاء التفعيل"
+
+#: templates/accounts/_user_table.html:39
+msgid "Activate"
+msgstr "تفعيل"
+
+#: templates/accounts/_user_table.html:53
+msgid "No users found"
+msgstr "لا يوجد مستخدمون"
+
+#: templates/accounts/audit_log.html:2
+msgid "Who changed what, and when — including “Login as” sessions."
+msgstr "من غيّر ماذا ومتى — بما في ذلك جلسات «الدخول باسم»."
+
+#: templates/accounts/email/password_reset.txt:1
+msgid "Hello"
+msgstr "مرحبًا"
+
+#: templates/accounts/email/password_reset.txt:3
+msgid "Open this link to set a new password:"
+msgstr "افتح هذا الرابط لتعيين كلمة مرور جديدة:"
+
+#: templates/accounts/email/password_reset.txt:6
+msgid "If you did not ask for this, ignore this email."
+msgstr "إذا لم تطلب ذلك، فتجاهل هذه الرسالة."
+
+#: templates/accounts/email/password_reset_subject.txt:1
+msgid "Reset your password"
+msgstr "إعادة تعيين كلمة المرور"
+
+#: templates/accounts/locked.html:5
+msgid "Account temporarily locked"
+msgstr "الحساب مقفل مؤقتًا"
+
+#: templates/accounts/locked.html:6
+msgid ""
+"Too many failed sign-in attempts. Please wait 30 minutes and try again, or "
+"contact your administrator."
+msgstr ""
+"تجاوزت عدد محاولات تسجيل الدخول الفاشلة المسموح به. يرجى الانتظار 30 دقيقة "
+"ثم المحاولة مجددًا، أو التواصل مع مسؤول النظام."
+
+#: templates/accounts/locked.html:7 templates/accounts/password_reset.html:9
+#: templates/accounts/password_reset_done.html:7
+msgid "Back to sign in"
+msgstr "العودة إلى تسجيل الدخول"
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:5
+#: templates/accounts/login.html:22
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: templates/accounts/login.html:6
+msgid "Welcome! Enter your account details."
+msgstr "مرحبًا بك! أدخل بيانات حسابك."
+
+#: templates/accounts/login.html:15
+msgid "Forgot password?"
+msgstr "نسيت كلمة المرور؟"
+
+#: templates/accounts/login.html:18
+msgid "Hide password"
+msgstr "إخفاء كلمة المرور"
+
+#: templates/accounts/login.html:18
+msgid "Show password"
+msgstr "إظهار كلمة المرور"
+
+#: templates/accounts/password_change.html:5
+#: templates/accounts/profile.html:10 templates/partials/topbar.html:46
+msgid "Change password"
+msgstr "تغيير كلمة المرور"
+
+#: templates/accounts/password_change.html:9
+#: templates/accounts/password_reset_confirm.html:8
+msgid "Save password"
+msgstr "حفظ كلمة المرور"
+
+#: templates/accounts/password_reset.html:4
+msgid "Reset password"
+msgstr "إعادة تعيين كلمة المرور"
+
+#: templates/accounts/password_reset.html:5
+msgid "Enter your email and we will send you a link to set a new password."
+msgstr "أدخل بريدك الإلكتروني وسنرسل إليك رابطًا لتعيين كلمة مرور جديدة."
+
+#: templates/accounts/password_reset.html:8
+msgid "Send link"
+msgstr "إرسال الرابط"
+
+#: templates/accounts/password_reset_confirm.html:4
+msgid "Set a new password"
+msgstr "تعيين كلمة مرور جديدة"
+
+#: templates/accounts/password_reset_confirm.html:11
+msgid "This link is invalid or has expired. Request a new one."
+msgstr "هذا الرابط غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا."
+
+#: templates/accounts/password_reset_confirm.html:12
+msgid "Request a new link"
+msgstr "طلب رابط جديد"
+
+#: templates/accounts/password_reset_done.html:5
+msgid "Check your email"
+msgstr "تحقق من بريدك الإلكتروني"
+
+#: templates/accounts/password_reset_done.html:6
+msgid ""
+"If an account exists for that email, a reset link is on its way. If email is"
+" not set up, ask your administrator to set a new password for you."
+msgstr ""
+"إذا كان هناك حساب مرتبط بهذا البريد، فسيصلك رابط إعادة التعيين قريبًا. وإذا "
+"لم يكن البريد الإلكتروني مُعدًّا، فاطلب من مسؤول النظام تعيين كلمة مرور "
+"جديدة لك."
+
+#: templates/accounts/permission_matrix.html:7
+msgid ""
+"Tick a box to grant a permission to a role. Changes are saved instantly."
+msgstr "حدّد المربع لمنح صلاحية لدور. تُحفظ التغييرات فورًا."
+
+#: templates/accounts/permission_matrix.html:7
+msgid "Read-only view."
+msgstr "عرض للقراءة فقط."
+
+#: templates/accounts/permission_matrix.html:9
+msgid "Filter permissions…"
+msgstr "تصفية الصلاحيات…"
+
+#: templates/accounts/permission_matrix.html:16
+msgid "Permission"
+msgstr "الصلاحية"
+
+#: templates/accounts/permission_matrix.html:28
+msgid "All permissions of this item"
+msgstr "جميع صلاحيات هذا العنصر"
+
+#: templates/accounts/permission_matrix.html:31
+msgid "Grant all"
+msgstr "منح الكل"
+
+#: templates/accounts/permission_matrix.html:32
+msgid "Revoke all"
+msgstr "سحب الكل"
+
+#: templates/accounts/profile.html:14 templates/catalog/project_form.html:30
+#: templates/core/crud/form.html:12 templates/issues/issue_form.html:55
+msgid "Save"
+msgstr "حفظ"
+
+#: templates/accounts/role_list.html:5
+msgid "Give permissions to a role, then give the role to users."
+msgstr "امنح الصلاحيات لدور، ثم أسند الدور إلى المستخدمين."
+
+#: templates/accounts/role_list.html:21
+msgid "permissions"
+msgstr "صلاحيات"
+
+#: templates/accounts/role_list.html:26
+msgid "Members"
+msgstr "الأعضاء"
+
+#: templates/accounts/role_list.html:33
+msgid "No roles yet"
+msgstr "لا توجد أدوار بعد"
+
+#: templates/accounts/user_list.html:2
+msgid ""
+"Accounts, roles and access. Use “Login as” to see the system exactly as a "
+"user sees it."
+msgstr ""
+"الحسابات والأدوار والوصول. استخدم «الدخول باسم» لرؤية النظام تمامًا كما يراه"
+" المستخدم."
+
+#: templates/auth_base.html:10
+msgid "On-ground operations, in one place."
+msgstr "العمليات الميدانية في مكان واحد."
+
+#: templates/auth_base.html:11
+msgid ""
+"Daily bookings and check-ins, live issue tracking and clear reports for "
+"every season and project."
+msgstr ""
+"الحجوزات والحضور اليومي، وتتبع المشكلات لحظيًا، وتقارير واضحة لكل موسم "
+"ومشروع."
+
+#: templates/auth_base.html:14
+msgid "Daily numbers"
+msgstr "الأرقام اليومية"
+
+#: templates/auth_base.html:16
+msgid "Dashboards"
+msgstr "لوحات المعلومات"
+
+#: templates/auth_base.html:30 templates/partials/topbar.html:20
+msgid "Theme"
+msgstr "المظهر"
+
+#: templates/base.html:4
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+
+#: templates/base.html:5
+msgid "You do not have permission to do this."
+msgstr "ليست لديك صلاحية للقيام بذلك."
+
+#: templates/base.html:6
+msgid "No connection. Check your internet and try again."
+msgstr "لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى."
+
+#: templates/base.html:7
+msgid "Copied to clipboard"
+msgstr "تم النسخ إلى الحافظة"
+
+#: templates/base.html:8
+msgid "Saved"
+msgstr "تم الحفظ"
+
+#: templates/catalog/_category_table.html:12
+msgid "per-show numbers"
+msgstr "أرقام لكل عرض"
+
+#: templates/catalog/_category_table.html:20
+msgid "No categories"
+msgstr "لا توجد تصنيفات"
+
+#: templates/catalog/_project_cards.html:19
+msgid "gates"
+msgstr "بوابات"
+
+#: templates/catalog/_project_cards.html:23
+msgid "No team assigned"
+msgstr "لم يُعيَّن فريق"
+
+#: templates/catalog/_project_cards.html:31
+msgid "No projects match your filters"
+msgstr "لا توجد مشاريع تطابق عوامل التصفية"
+
+#: templates/catalog/_show_table.html:18
+msgid "No shows"
+msgstr "لا توجد عروض"
+
+#: templates/catalog/_show_table.html:18
+#: templates/catalog/project_detail.html:62
+msgid "Add show"
+msgstr "إضافة عرض"
+
+#: templates/catalog/category_list.html:2
+msgid "Zones, Pop up, Concerts, Plays, Experiences… add as many as you need."
+msgstr "مناطق، متاجر مؤقتة، حفلات، مسرحيات، تجارب… أضف ما تحتاجه منها."
+
+#: templates/catalog/project_detail.html:12
+#: templates/operations/report_list.html:6
+msgid "Record numbers"
+msgstr "تسجيل الأرقام"
+
+#: templates/catalog/project_detail.html:19
+msgid "Project managers"
+msgstr "مديرو المشروع"
+
+#: templates/catalog/project_detail.html:20
+msgid "Supervisors"
+msgstr "المشرفون"
+
+#: templates/catalog/project_detail.html:21
+msgid "Organizers"
+msgstr "المنظمون"
+
+#: templates/catalog/project_detail.html:22
+msgid "Scanner devices"
+msgstr "أجهزة ماسح التذاكر"
+
+#: templates/catalog/project_detail.html:27
+msgid "Team"
+msgstr "الفريق"
+
+#: templates/catalog/project_detail.html:28
+msgid "Venues & shows"
+msgstr "المسارح والعروض"
+
+#: templates/catalog/project_detail.html:36
+#: templates/catalog/project_detail.html:38
+msgid "Member"
+msgstr "العضو"
+
+#: templates/catalog/project_detail.html:36
+#: templates/catalog/project_detail.html:39
+msgid "Role in project"
+msgstr "الدور في المشروع"
+
+#: templates/catalog/project_detail.html:41
+msgid "Remove this member from the project?"
+msgstr "هل تريد إزالة هذا العضو من المشروع؟"
+
+#: templates/catalog/project_detail.html:44
+msgid "No team members yet"
+msgstr "لا يوجد أعضاء في الفريق بعد"
+
+#: templates/catalog/project_detail.html:48
+msgid "Add a member"
+msgstr "إضافة عضو"
+
+#: templates/catalog/project_detail.html:50
+msgid ""
+"Members see this project's data. Their role in the system decides what they "
+"can do."
+msgstr ""
+"يطّلع الأعضاء على بيانات هذا المشروع، ويحدد دورهم في النظام ما يمكنهم القيام"
+" به."
+
+#: templates/catalog/project_detail.html:60
+msgid "Upcoming shows"
+msgstr "العروض القادمة"
+
+#: templates/catalog/project_detail.html:61
+msgid "All shows"
+msgstr "جميع العروض"
+
+#: templates/catalog/project_detail.html:71
+msgid "No upcoming shows"
+msgstr "لا توجد عروض قادمة"
+
+#: templates/catalog/project_detail.html:71
+msgid "Projects without shows record one set of numbers per day."
+msgstr "المشاريع التي لا تتضمن عروضًا تسجل مجموعة واحدة من الأرقام يوميًا."
+
+#: templates/catalog/project_detail.html:75
+msgid "Venues"
+msgstr "المسارح"
+
+#: templates/catalog/project_detail.html:80
+msgid ""
+"No venues. Add the stages or halls of this project (e.g. theatres inside "
+"Boulevard City)."
+msgstr ""
+"لا توجد مسارح. أضف مسارح أو قاعات هذا المشروع (مثل المسارح داخل بوليفارد "
+"سيتي)."
+
+#: templates/catalog/project_detail.html:83
+msgid "Add a venue"
+msgstr "إضافة مسرح"
+
+#: templates/catalog/project_detail.html:91
+#: templates/catalog/project_form.html:21
+msgid "Daily schedule"
+msgstr "الجدول اليومي"
+
+#: templates/catalog/project_detail.html:92
+msgid "Gates open"
+msgstr "فتح البوابات"
+
+#: templates/catalog/project_detail.html:93
+msgid "Gates close"
+msgstr "إغلاق البوابات"
+
+#: templates/catalog/project_detail.html:94
+msgid "Staff check-in"
+msgstr "دخول الطاقم"
+
+#: templates/catalog/project_detail.html:95
+msgid "Staff check-out"
+msgstr "خروج الطاقم"
+
+#: templates/catalog/project_detail.html:97
+msgid "Shortcuts"
+msgstr "اختصارات"
+
+#: templates/catalog/project_detail.html:98
+msgid "Daily numbers of this project"
+msgstr "الأرقام اليومية لهذا المشروع"
+
+#: templates/catalog/project_detail.html:99
+msgid "Issues of this project"
+msgstr "مشكلات هذا المشروع"
+
+#: templates/catalog/project_detail.html:100
+msgid "Project dashboard"
+msgstr "لوحة معلومات المشروع"
+
+#: templates/catalog/project_form.html:15
+msgid "Fixed staffing"
+msgstr "الطاقم الثابت"
+
+#: templates/catalog/project_form.html:16
+msgid "These numbers stay the same for the whole project."
+msgstr "تبقى هذه الأرقام ثابتة طوال مدة المشروع."
+
+#: templates/catalog/project_form.html:29
+#: templates/core/crud/confirm_delete.html:13 templates/core/crud/form.html:11
+#: templates/issues/issue_form.html:54
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: templates/catalog/project_list.html:2
+msgid "Every zone, venue or production with its team and fixed staffing."
+msgstr "كل منطقة أو مسرح أو إنتاج مع فريقه وطاقمه الثابت."
+
+#: templates/components/empty_state.html:3
+msgid "Nothing here yet"
+msgstr "لا يوجد شيء هنا بعد"
+
+#: templates/components/pagination.html:4
+#, python-format
+msgid "Showing %(start)s–%(end)s of %(total)s"
+msgstr "عرض %(start)s–%(end)s من %(total)s"
+
+#: templates/components/pagination.html:7
+msgid "Pages"
+msgstr "الصفحات"
+
+#: templates/components/pagination.html:10
+msgid "Previous"
+msgstr "السابق"
+
+#: templates/components/pagination.html:22
+msgid "Next"
+msgstr "التالي"
+
+#: templates/components/pagination.html:28
+msgid "Per page"
+msgstr "لكل صفحة"
+
+#: templates/core/crud/_filters.html:23 templates/dashboard/home.html:30
+msgid "Clear filters"
+msgstr "مسح عوامل التصفية"
+
+#: templates/core/crud/_table.html:31
+msgid "No records match your filters."
+msgstr "لا توجد سجلات تطابق عوامل التصفية."
+
+#: templates/core/crud/confirm_delete.html:9
+msgid "Delete this record?"
+msgstr "هل تريد حذف هذا السجل؟"
+
+#: templates/core/crud/confirm_delete.html:10
+#, python-format
+msgid "“%(obj)s” will be permanently deleted. This cannot be undone."
+msgstr "سيُحذف “%(obj)s” نهائيًا. لا يمكن التراجع عن هذا الإجراء."
+
+#: templates/core/crud/confirm_delete.html:14
+msgid "Yes, delete"
+msgstr "نعم، احذف"
+
+#: templates/core/settings.html:4
+msgid "Name, logo and colours used across the system and in exported reports."
+msgstr "الاسم والشعار والألوان المستخدمة في النظام وفي التقارير المُصدَّرة."
+
+#: templates/core/settings.html:9
+msgid "Identity"
+msgstr "الهوية"
+
+#: templates/core/settings.html:14
+msgid "Logo & colours"
+msgstr "الشعار والألوان"
+
+#: templates/core/settings.html:31
+msgid "Save settings"
+msgstr "حفظ الإعدادات"
+
+#: templates/dashboard/_body.html:9
+msgid "Total bookings"
+msgstr "إجمالي الحجوزات"
+
+#: templates/dashboard/_body.html:12
+msgid "Total check-ins"
+msgstr "إجمالي الحضور"
+
+#: templates/dashboard/_body.html:15 templates/operations/_report_table.html:7
+#: templates/operations/report_form.html:30
+msgid "Attendance rate"
+msgstr "نسبة الحضور"
+
+#: templates/dashboard/_body.html:19
+msgid "Issues / affected visitors"
+msgstr "المشكلات / الزوار المتأثرون"
+
+#: templates/dashboard/_body.html:20
+msgid "open"
+msgstr "مفتوحة"
+
+#: templates/dashboard/_body.html:20 templates/reports/summary_print.html:50
+msgid "critical"
+msgstr "حرجة"
+
+#: templates/dashboard/_body.html:20
+msgid "avg."
+msgstr "متوسط"
+
+#: templates/dashboard/_body.html:20 templates/issues/issue_detail.html:70
+#: templates/reports/summary_print.html:50
+msgid "min"
+msgstr "دقيقة"
+
+#: templates/dashboard/_body.html:24
+msgid "Bookings vs check-ins per day"
+msgstr "الحجوزات مقابل الحضور يوميًا"
+
+#: templates/dashboard/_body.html:25
+msgid "Check-ins by category"
+msgstr "الحضور حسب التصنيف"
+
+#: templates/dashboard/_body.html:32
+msgid "Missing numbers today"
+msgstr "الأرقام الناقصة اليوم"
+
+#: templates/dashboard/_body.html:36 templates/notifications/_bell.html:18
+msgid "View all"
+msgstr "عرض الكل"
+
+#: templates/dashboard/_body.html:37
+msgid "All running projects submitted today's numbers."
+msgstr "أرسلت جميع المشاريع الجارية أرقام اليوم."
+
+#: templates/dashboard/_body.html:40
+msgid "Open high-priority issues"
+msgstr "المشكلات المفتوحة عالية الأولوية"
+
+#: templates/dashboard/_body.html:45
+msgid "No open high-priority issues."
+msgstr "لا توجد مشكلات مفتوحة عالية الأولوية."
+
+#: templates/dashboard/_body.html:51
+msgid "Issues by type"
+msgstr "المشكلات حسب النوع"
+
+#: templates/dashboard/_body.html:52 templates/reports/summary_print.html:47
+msgid "Most frequent problems"
+msgstr "أكثر المشكلات تكرارًا"
+
+#: templates/dashboard/_body.html:55
+msgid "When do problems happen? (day × hour)"
+msgstr "متى تحدث المشكلات؟ (اليوم × الساعة)"
+
+#: templates/dashboard/_body.html:57
+msgid "Issues by priority"
+msgstr "المشكلات حسب الأولوية"
+
+#: templates/dashboard/home.html:6
+#, python-format
+msgid "Hello, %(name)s"
+msgstr "مرحبًا، %(name)s"
+
+#: templates/dashboard/home.html:9 templates/partials/bottom_nav.html:8
+#: templates/partials/sidebar.html:19
+msgid "Record today's numbers"
+msgstr "تسجيل أرقام اليوم"
+
+#: templates/dashboard/home.html:11
+msgid "Export"
+msgstr "تصدير"
+
+#: templates/errors/403.html:3
+msgid "Access denied"
+msgstr "الوصول مرفوض"
+
+#: templates/errors/403.html:4
+msgid ""
+"You do not have permission to open this page. Ask your administrator if you "
+"need access."
+msgstr ""
+"ليست لديك صلاحية لفتح هذه الصفحة. تواصل مع مسؤول النظام إذا كنت بحاجة إلى "
+"الوصول."
+
+#: templates/errors/404.html:3
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+#: templates/errors/404.html:4
+msgid "The page you are looking for does not exist or was moved."
+msgstr "الصفحة التي تبحث عنها غير موجودة أو تم نقلها."
+
+#: templates/errors/_error.html:7
+msgid "Go to dashboard"
+msgstr "الانتقال إلى لوحة المعلومات"
+
+#: templates/issues/_category_hint.html:3
+#: templates/issues/issue_detail.html:63
+msgid "Suggested solution"
+msgstr "الحل المقترح"
+
+#: templates/issues/_issue_table.html:5 templates/issues/issue_detail.html:19
+#: templates/issues/issue_form.html:45 templates/reports/summary_print.html:40
+#: templates/reports/summary_print.html:48
+msgid "Affected visitors"
+msgstr "الزوار المتأثرون"
+
+#: templates/issues/_issue_table.html:7
+msgid "Critical open"
+msgstr "حرجة مفتوحة"
+
+#: templates/issues/_issue_table.html:12 templates/issues/_issue_table.html:14
+msgid "Issue"
+msgstr "المشكلة"
+
+#: templates/issues/_issue_table.html:24
+msgid "No issues for this filter"
+msgstr "لا توجد مشكلات لعامل التصفية هذا"
+
+#: templates/issues/_show_field.html:1
+msgid "Show (optional)"
+msgstr "العرض (اختياري)"
+
+#: templates/issues/_show_field.html:3
+msgid "— not related to a show —"
+msgstr "— غير مرتبط بعرض —"
+
+#: templates/issues/_show_field.html:3
+msgid "No shows today"
+msgstr "لا توجد عروض اليوم"
+
+#: templates/issues/category_list.html:2
+msgid ""
+"Recurring problems with a ready-made suggested solution, grouped by issue "
+"type."
+msgstr "مشكلات متكررة لها حل مقترح جاهز، مجمّعة حسب نوع المشكلة."
+
+#: templates/issues/category_list.html:3
+msgid "Issue types"
+msgstr "أنواع المشكلات"
+
+#: templates/issues/issue_detail.html:21
+#, python-format
+msgid "%(n)s with documented visitor details"
+msgstr "%(n)s بتفاصيل زوار موثّقة"
+
+#: templates/issues/issue_detail.html:25
+msgid "+1 — it happened again"
+msgstr "+1 — تكررت مرة أخرى"
+
+#: templates/issues/issue_detail.html:32
+msgid "Add visitor(s) with details"
+msgstr "إضافة زائر (زوار) مع التفاصيل"
+
+#: templates/issues/issue_detail.html:46 templates/issues/issue_detail.html:49
+msgid "Visitor"
+msgstr "الزائر"
+
+#: templates/issues/issue_detail.html:49
+msgid "Hidden"
+msgstr "مخفي"
+
+#: templates/issues/issue_detail.html:53
+msgid "Remove this occurrence?"
+msgstr "هل تريد إزالة هذا التكرار؟"
+
+#: templates/issues/issue_detail.html:56
+msgid "Showing the latest 200. Export to Excel for the full list."
+msgstr "يتم عرض أحدث 200. صدّر إلى Excel للحصول على القائمة الكاملة."
+
+#: templates/issues/issue_detail.html:57
+msgid "No occurrences"
+msgstr "لا توجد تكرارات"
+
+#: templates/issues/issue_detail.html:67
+msgid "First occurred"
+msgstr "أول حدوث"
+
+#: templates/issues/issue_detail.html:72
+msgid "Photo"
+msgstr "صورة"
+
+#: templates/issues/issue_detail.html:77
+msgid "Update status"
+msgstr "تحديث الحالة"
+
+#: templates/issues/issue_detail.html:79
+msgid "Update"
+msgstr "تحديث"
+
+#: templates/issues/issue_form.html:15
+msgid "What happened?"
+msgstr "ماذا حدث؟"
+
+#: templates/issues/issue_form.html:37
+msgid "Optional — the category name is used if empty"
+msgstr "اختياري — يُستخدم اسم التصنيف إذا تُرك فارغًا"
+
+#: templates/issues/issue_form.html:46
+msgid ""
+"Enter how many visitors had this problem. Add a visitor's details (optional)"
+" to document the case — you can keep adding more visitors from the issue "
+"page."
+msgstr ""
+"أدخل عدد الزوار الذين واجهوا هذه المشكلة. أضف تفاصيل الزائر (اختياري) لتوثيق"
+" الحالة — ويمكنك مواصلة إضافة زوار آخرين من صفحة المشكلة."
+
+#: templates/issues/issue_form.html:55
+msgid "Log issue"
+msgstr "تسجيل المشكلة"
+
+#: templates/issues/issue_list.html:2
+msgid "Every problem logged on site, with how many visitors it affected."
+msgstr "كل مشكلة سُجّلت في الموقع، مع عدد الزوار المتأثرين بها."
+
+#: templates/notifications/_bell.html:8 templates/notifications/list.html:8
+msgid "Mark all read"
+msgstr "تعليم الكل كمقروء"
+
+#: templates/notifications/_bell.html:16
+msgid "You are all caught up"
+msgstr "لا توجد إشعارات جديدة"
+
+#: templates/notifications/list.html:7
+msgid "Show all"
+msgstr "عرض الكل"
+
+#: templates/notifications/list.html:7
+msgid "Unread only"
+msgstr "غير المقروءة فقط"
+
+#: templates/notifications/list.html:20
+msgid "No notifications"
+msgstr "لا توجد إشعارات"
+
+#: templates/operations/_report_table.html:14
+msgid "Select all"
+msgstr "تحديد الكل"
+
+#: templates/operations/_report_table.html:15
+#: templates/operations/_report_table.html:20
+msgid "Project / show"
+msgstr "المشروع / العرض"
+
+#: templates/operations/_report_table.html:15
+#: templates/operations/_report_table.html:25
+#: templates/operations/report_detail.html:19
+#: templates/reports/summary_print.html:39
+msgid "Attendance"
+msgstr "الحضور"
+
+#: templates/operations/_report_table.html:18
+msgid "Select"
+msgstr "تحديد"
+
+#: templates/operations/_report_table.html:30
+msgid "Approve selected"
+msgstr "اعتماد المحدد"
+
+#: templates/operations/_report_table.html:32
+msgid "No numbers recorded for this filter"
+msgstr "لا توجد أرقام مسجلة لعامل التصفية هذا"
+
+#: templates/operations/_show_field.html:4
+msgid "— choose the show —"
+msgstr "— اختر العرض —"
+
+#: templates/operations/_show_field.html:7
+msgid "This project has shows on this date: record each show separately."
+msgstr "لدى هذا المشروع عروض في هذا التاريخ: سجّل كل عرض على حدة."
+
+#: templates/operations/missing.html:6
+msgid "Running projects and shows that have not submitted numbers yet."
+msgstr "المشاريع والعروض الجارية التي لم ترسل أرقامها بعد."
+
+#: templates/operations/missing.html:16
+msgid "Record now"
+msgstr "سجّل الآن"
+
+#: templates/operations/missing.html:18
+msgid "All numbers are in"
+msgstr "اكتملت جميع الأرقام"
+
+#: templates/operations/report_detail.html:11
+msgid "Correct numbers"
+msgstr "تصحيح الأرقام"
+
+#: templates/operations/report_detail.html:12
+msgid "Approve"
+msgstr "اعتماد"
+
+#: templates/operations/report_detail.html:24
+msgid "Approved by"
+msgstr "اعتمده"
+
+#: templates/operations/report_detail.html:25
+msgid "Team on duty"
+msgstr "الفريق المناوب"
+
+#: templates/operations/report_detail.html:25
+msgid "scanners"
+msgstr "ماسحات التذاكر"
+
+#: templates/operations/report_form.html:27
+msgid "Check-ins cannot exceed bookings."
+msgstr "لا يمكن أن يتجاوز الحضور عدد الحجوزات."
+
+#: templates/operations/report_form.html:36
+msgid ""
+"Check the numbers carefully: after you submit, only the operations manager "
+"can change them."
+msgstr ""
+"راجع الأرقام بعناية: بعد الإرسال، لا يمكن تعديلها إلا من قِبل مدير التشغيل."
+
+#: templates/operations/report_form.html:40
+msgid "Submit these numbers? You will not be able to edit them afterwards."
+msgstr "هل تريد إرسال هذه الأرقام؟ لن تتمكن من تعديلها بعد ذلك."
+
+#: templates/operations/report_form.html:41
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+#: templates/operations/report_form.html:41
+msgid "Submit numbers"
+msgstr "إرسال الأرقام"
+
+#: templates/operations/report_list.html:2
+msgid "End-of-day bookings and QR check-ins, per project or per show."
+msgstr "حجوزات نهاية اليوم والحضور عبر QR، لكل مشروع أو لكل عرض."
+
+#: templates/operations/report_list.html:4
+msgid "Missing today"
+msgstr "الناقصة اليوم"
+
+#: templates/operations/report_list.html:5
+msgid "Copy today’s summary for WhatsApp"
+msgstr "نسخ ملخص اليوم لـ WhatsApp"
+
+#: templates/partials/bottom_nav.html:2
+msgid "Quick navigation"
+msgstr "تنقل سريع"
+
+#: templates/partials/bottom_nav.html:3
+msgid "Home"
+msgstr "الرئيسية"
+
+#: templates/partials/bottom_nav.html:5
+msgid "Numbers"
+msgstr "الأرقام"
+
+#: templates/partials/hijack_banner.html:3
+#, python-format
+msgid "You are signed in as %(name)s"
+msgstr "أنت مسجل الدخول باسم %(name)s"
+
+#: templates/partials/hijack_banner.html:7
+msgid "Back to my account"
+msgstr "العودة إلى حسابي"
+
+#: templates/partials/page_header.html:4
+msgid "Back"
+msgstr "رجوع"
+
+#: templates/partials/sidebar.html:1
+msgid "Main navigation"
+msgstr "التنقل الرئيسي"
+
+#: templates/partials/topbar.html:3
+msgid "Menu"
+msgstr "القائمة"
+
+#: templates/partials/topbar.html:13
+msgid "Change language"
+msgstr "تغيير اللغة"
+
+#: templates/partials/topbar.html:51
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: templates/reports/_summary_table.html:3
+#: templates/reports/summary_print.html:43
+#, python-format
+msgid "Attendance %%"
+msgstr "نسبة الحضور %%"
+
+#: templates/reports/index.html:5
+msgid "Choose the period and scope, preview, then export."
+msgstr "اختر الفترة والنطاق، ثم عاين، ثم صدّر."
+
+#: templates/reports/index.html:10
+msgid "Apply"
+msgstr "تطبيق"
+
+#: templates/reports/index.html:17
+msgid "Attendance (Excel)"
+msgstr "الحضور (Excel)"
+
+#: templates/reports/index.html:17
+msgid "Summary by project + every daily/show report."
+msgstr "ملخص حسب المشروع + جميع التقارير اليومية وتقارير العروض."
+
+#: templates/reports/index.html:18 templates/reports/index.html:22
+#: templates/reports/index.html:26
+msgid "Download"
+msgstr "تنزيل"
+
+#: templates/reports/index.html:21
+msgid "Issues (Excel)"
+msgstr "المشكلات (Excel)"
+
+#: templates/reports/index.html:21
+msgid "Issues, counts by category and documented visitors."
+msgstr "المشكلات، والأعداد حسب التصنيف، والزوار الموثّقون."
+
+#: templates/reports/index.html:21
+msgid "Issues and counts by category (visitor details excluded)."
+msgstr "المشكلات والأعداد حسب التصنيف (دون تفاصيل الزوار)."
+
+#: templates/reports/index.html:25
+msgid "Summary (PDF)"
+msgstr "الملخص (PDF)"
+
+#: templates/reports/index.html:25
+msgid "One-page management summary with your logo."
+msgstr "ملخص إداري من صفحة واحدة يحمل شعارك."
+
+#: templates/reports/index.html:25
+msgid "Opens the print view — choose “Save as PDF”."
+msgstr "يفتح عرض الطباعة — اختر “حفظ بتنسيق PDF”."
+
+#: templates/reports/index.html:29
+msgid "Print view"
+msgstr "عرض الطباعة"
+
+#: templates/reports/index.html:29
+msgid "Printable summary in the browser."
+msgstr "ملخص قابل للطباعة في المتصفح."
+
+#: templates/reports/index.html:34
+msgid "WhatsApp summary of today"
+msgstr "ملخص اليوم عبر WhatsApp"
+
+#: templates/reports/index.html:35
+msgid "Copy"
+msgstr "نسخ"
+
+#: templates/reports/index.html:36
+msgid ""
+"Copies a ready-to-paste text with today's bookings and check-ins per "
+"project."
+msgstr "ينسخ نصًا جاهزًا للصق يتضمن حجوزات اليوم والحضور لكل مشروع."
+
+#: templates/reports/index.html:40
+msgid "Preview"
+msgstr "معاينة"
+
+#: templates/reports/summary_print.html:3
+#: templates/reports/summary_print.html:31
+msgid "Operations summary"
+msgstr "ملخص التشغيل"
+
+#: templates/reports/summary_print.html:42
+msgid "By project"
+msgstr "حسب المشروع"
+
+#: templates/reports/summary_print.html:49
+msgid "No issues in this period"
+msgstr "لا توجد مشكلات في هذه الفترة"
+
+#: templates/reports/summary_print.html:50
+msgid "Open issues"
+msgstr "المشكلات المفتوحة"
+
+#: templates/reports/summary_print.html:50
+msgid "average resolution"
+msgstr "متوسط وقت الحل"
+
+#: templates/reports/summary_print.html:51
+msgid "Generated"
+msgstr "تاريخ الإنشاء"
+
+#: templates/reports/summary_print.html:52
+msgid "Print / Save as PDF"
+msgstr "طباعة / حفظ بتنسيق PDF"

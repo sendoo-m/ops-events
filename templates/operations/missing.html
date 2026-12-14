@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div><a href="{% url 'operations:report_list' %}" class="small text-muted-ops"><i class="bi bi-arrow-left flip-rtl me-1"></i>{% translate "Attendance reports" %}</a>
+    <h1 class="page-title">{{ page_title }}</h1>
+    <p class="page-subtitle">{% translate "Running projects and shows that have not submitted numbers yet." %}</p></div>
+  <form method="get" class="d-flex gap-2"><input type="date" name="date" value="{{ date|date:'Y-m-d' }}" class="form-control" onchange="this.form.submit()"></form>
+</div>
+<div class="card">
+  {% if missing %}
+  <div class="list-group list-group-flush">{% for e in missing %}
+    <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+      <div><div class="fw-600">{{ e.project }}</div>
+        <div class="small text-muted-ops">{% if e.show %}<i class="bi bi-ticket-perforated me-1"></i>{{ e.show.title }}{% if e.show.venue %} · {{ e.show.venue }}{% endif %} · {{ e.show.start_time|time:"H:i" }} · {% endif %}
+          {% for m in e.project.members.all %}{% if m.role == "manager" %}<i class="bi bi-person me-1"></i>{{ m.user }}{% if m.user.phone %} (<a href="tel:{{ m.user.phone }}">{{ m.user.phone }}</a>){% endif %} {% endif %}{% endfor %}</div></div>
+      {% if perms.operations.add_attendancereport %}<a class="btn btn-sm btn-primary" href="{% url 'operations:report_create' %}?project={{ e.project.pk }}&date={{ date|date:'Y-m-d' }}{% if e.show %}&show={{ e.show.pk }}{% endif %}">{% translate "Record now" %}</a>{% endif %}
+    </div>{% endfor %}</div>
+  {% else %}{% translate "All numbers are in" as t %}{% include "components/empty_state.html" with icon="check2-circle" title=t %}{% endif %}
+</div>
+{% endblock %}

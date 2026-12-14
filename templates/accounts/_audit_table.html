@@ -1,0 +1,24 @@
+{% load ops %}
+<div id="crud-table" class="card table-card">
+  {% if object_list %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle table-stack">
+      <thead><tr><th>{% translate "Time" %}</th><th>{% translate "User" %}</th><th>{% translate "Action" %}</th><th>{% translate "Record" %}</th><th>{% translate "Changes" %}</th></tr></thead>
+      <tbody>
+      {% for e in object_list %}
+        <tr>
+          <td data-label="{% translate 'Time' %}" class="small text-nowrap">{{ e.timestamp|date:"SHORT_DATETIME_FORMAT" }}</td>
+          <td data-label="{% translate 'User' %}">{{ e.actor|default:"—" }}</td>
+          <td data-label="{% translate 'Action' %}">{% status_badge e.action e.get_action_display palette=None %}</td>
+          <td data-label="{% translate 'Record' %}"><div class="small text-muted-ops">{{ e.content_type.name }}</div>{{ e.object_repr|truncatechars:70 }}</td>
+          <td data-label="{% translate 'Changes' %}" class="small">
+            {% for field, change in e.changes_dict.items %}{% if forloop.counter <= 4 %}<div><span class="fw-600">{{ field }}</span>: <span class="text-muted-ops">{{ change.0|truncatechars:25 }}</span> → {{ change.1|truncatechars:25 }}</div>{% endif %}{% endfor %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% pagination page_obj %}
+  {% else %}{% translate "No entries" as t %}{% include "components/empty_state.html" with icon="journal" title=t %}{% endif %}
+</div>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+<div class="page-header">
+  <div><a href="{% url 'accounts:role_list' %}" class="small text-muted-ops"><i class="bi bi-arrow-left flip-rtl me-1"></i>{% translate "Roles" %}</a>
+    <h1 class="page-title">{{ page_title }}</h1>
+    <p class="page-subtitle">{% if can_edit %}{% translate "Tick a box to grant a permission to a role. Changes are saved instantly." %}{% else %}{% translate "Read-only view." %}{% endif %}</p></div>
+  <div class="search-input" style="min-width:240px"><i class="bi bi-search"></i>
+    <input type="search" class="form-control" placeholder="{% translate 'Filter permissions…' %}" oninput="var q=this.value.toLowerCase();document.querySelectorAll('.matrix tbody tr[data-search]').forEach(function(r){r.hidden=q&&r.dataset.search.indexOf(q)<0;});">
+  </div>
+</div>
+<div class="card table-card">
+  <div class="matrix-wrap">
+    <table class="table table-sm matrix align-middle">
+      <thead><tr>
+        <th class="sticky-col">{% translate "Permission" %}</th>
+        {% for g, name in groups %}<th class="text-center">{{ name }}</th>{% endfor %}
+      </tr></thead>
+      <tbody>
+      {% for module in matrix %}
+        <tr class="module-row"><td class="sticky-col" colspan="{{ groups|length|add:1 }}"><i class="bi bi-folder2 me-1"></i>{{ module.app }}</td></tr>
+        {% for model in module.models %}
+          <tr class="model-row" data-search="{{ model.name|lower }}">
+            <td class="sticky-col">{{ model.name }}</td>
+            {% for g, name in groups %}
+              <td class="cell">
+                {% if can_edit %}
+                <form method="post" action="{% url 'accounts:permission_toggle_row' %}" class="m-0 d-inline" title="{% translate 'All permissions of this item' %}">{% csrf_token %}
+                  <input type="hidden" name="group" value="{{ g.pk }}">
+                  {% for p, label in model.perms %}<input type="hidden" name="perms" value="{{ p.pk }}">{% endfor %}
+                  <button class="btn btn-sm py-0 px-1 text-muted-ops" name="enabled" value="on" type="submit" aria-label="{% translate 'Grant all' %}"><i class="bi bi-check2-all"></i></button>
+                  <button class="btn btn-sm py-0 px-1 text-muted-ops" name="enabled" value="off" type="submit" aria-label="{% translate 'Revoke all' %}"><i class="bi bi-x"></i></button>
+                </form>
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+          {% for p, label in model.perms %}
+          <tr data-search="{{ model.name|lower }} {{ label|lower }}">
+            <td class="sticky-col ps-4">{{ label }}</td>
+            {% for g, name in groups %}
+              {% with granted_set=granted|get_item:g.pk %}
+              <td class="cell">
+                <input class="form-check-input" type="checkbox" name="enabled" aria-label="{{ name }} — {{ model.name }}: {{ label }}"
+                  {% if p.pk in granted_set %}checked{% endif %}
+                  {% if can_edit %}hx-post="{% url 'accounts:permission_toggle' %}" hx-vals='{"group": "{{ g.pk }}", "perm": "{{ p.pk }}"}' hx-trigger="change" hx-swap="none"{% else %}disabled{% endif %}>
+              </td>
+              {% endwith %}
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

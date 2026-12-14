@@ -1,0 +1,7 @@
+{% load ops %}
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>{% translate "Project" %}</th><th class="text-end">{% translate "Bookings" %}</th><th class="text-end">{% translate "Check-ins" %}</th><th class="text-end">{% translate "No-show" %}</th><th class="text-end">{% translate "Attendance %" %}</th></tr></thead>
+  <tbody>{% for p in projects %}<tr><td>{{ p.name }}</td><td class="text-end num">{{ p.bookings|intcomma_l10n }}</td><td class="text-end num">{{ p.checked_in|intcomma_l10n }}</td><td class="text-end num">{{ p.no_show|intcomma_l10n }}</td><td class="text-end num">{{ p.rate|percent }}</td></tr>
+  {% empty %}<tr><td colspan="5" class="text-center text-muted-ops py-4">{% translate "No data for this period" %}</td></tr>{% endfor %}</tbody>
+  {% if projects %}<tfoot><tr><td>{% translate "Total" %}</td><td class="text-end num">{{ kpi.bookings|intcomma_l10n }}</td><td class="text-end num">{{ kpi.checked_in|intcomma_l10n }}</td><td class="text-end num">{{ kpi.no_show|intcomma_l10n }}</td><td class="text-end num">{{ kpi.rate|percent }}</td></tr></tfoot>{% endif %}
+</table></div>

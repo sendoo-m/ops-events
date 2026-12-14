@@ -1,0 +1,12 @@
+{% if shows %}
+  <label class="form-label" for="id_show">{% translate "Show" %} <span class="text-danger">*</span></label>
+  <select name="show" id="id_show" class="form-select{% if field.errors %} is-invalid{% endif %}">
+    <option value="">{% translate "— choose the show —" %}</option>
+    {% for s in shows %}<option value="{{ s.pk }}"{% if selected|stringformat:"s" == s.pk|stringformat:"s" %} selected{% endif %}>{{ s.start_time|time:"H:i" }} · {{ s.title }}{% if s.venue %} — {{ s.venue }}{% endif %}</option>{% endfor %}
+  </select>
+  <div class="form-text"><i class="bi bi-info-circle me-1"></i>{% translate "This project has shows on this date: record each show separately." %}</div>
+  {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+{% else %}
+  <input type="hidden" name="show" value="">
+  {% for e in field.errors %}<div class="alert alert-danger small mb-0">{{ e }}</div>{% endfor %}
+{% endif %}

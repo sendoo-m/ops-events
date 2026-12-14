@@ -1,0 +1,25 @@
+{% extends "auth_base.html" %}
+{% load ops %}
+{% block title %}{% translate "Sign in" %} · {{ site_settings.site_name }}{% endblock %}
+{% block auth_content %}
+<h2 class="fw-bold mb-1">{% translate "Sign in" %}</h2>
+<p class="text-muted-ops mb-4">{% translate "Welcome! Enter your account details." %}</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% if form.non_field_errors %}<div class="alert alert-danger"><i class="bi bi-exclamation-circle me-1"></i>{{ form.non_field_errors.0 }}</div>{% endif %}
+  <div class="row g-3">
+    {% field form.username %}
+    <div class="col-12" x-data="{ show: false }">
+      <div class="d-flex justify-content-between"><label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        <a href="{% url 'accounts:password_reset' %}" class="small">{% translate "Forgot password?" %}</a></div>
+      <div class="input-group">
+        <input :type="show ? 'text' : 'password'" type="password" name="password" id="{{ form.password.id_for_label }}" class="form-control{% if form.password.errors %} is-invalid{% endif %}" autocomplete="current-password" required>
+        <button class="btn btn-soft" type="button" @click="show = !show" :aria-label="show ? '{% translate "Hide password" %}' : '{% translate "Show password" %}'"><i class="bi" :class="show ? 'bi-eye-slash' : 'bi-eye'"></i></button>
+      </div>
+    </div>
+    {% field form.remember_me %}
+    <div class="col-12 d-grid"><button class="btn btn-primary btn-xl" type="submit">{% translate "Sign in" %}</button></div>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-lg-8 col-xl-6">
+{% include "partials/page_header.html" with back=list_url %}
+<form method="post" class="card" novalidate
+      x-data="{ b: {{ form.bookings_total.value|jsnum }}, c: {{ form.checked_in_total.value|jsnum }},
+                get rate() { return typeof this.b === 'number' && typeof this.c === 'number' && this.b > 0 ? Math.round(this.c / this.b * 1000) / 10 : null },
+                get invalid() { return typeof this.b === 'number' && typeof this.c === 'number' && this.c > this.b } }">
+  {% csrf_token %}
+  <div class="card-body">
+    {% if form.non_field_errors %}<div class="alert alert-danger">{% for e in form.non_field_errors %}<div><i class="bi bi-exclamation-circle me-1"></i>{{ e }}</div>{% endfor %}</div>{% endif %}
+    <div class="row g-3">
+      {% field form.project col="col-md-7" %}
+      {% field form.date col="col-md-5" %}
+      <div class="col-12" id="show-field">{% include "operations/_show_field.html" with shows=form.fields.show.queryset selected=form.show.value field=form.show %}</div>
+      <div class="col-6">
+        <label class="form-label" for="id_bookings_total">{{ form.bookings_total.label }} <span class="text-danger">*</span></label>
+        <input type="number" inputmode="numeric" min="0" name="bookings_total" id="id_bookings_total" x-model.number="b" value="{{ form.bookings_total.value|default:'' }}" class="form-control number-xl{% if form.bookings_total.errors %} is-invalid{% endif %}" required>
+        {% for e in form.bookings_total.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-6">
+        <label class="form-label" for="id_checked_in_total">{{ form.checked_in_total.label }} <span class="text-danger">*</span></label>
+        <input type="number" inputmode="numeric" min="0" name="checked_in_total" id="id_checked_in_total" x-model.number="c" value="{{ form.checked_in_total.value|default:'' }}" class="form-control number-xl{% if form.checked_in_total.errors %} is-invalid{% endif %}" :class="invalid && 'is-invalid'" required>
+        {% for e in form.checked_in_total.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+        <div class="invalid-feedback" :class="invalid && 'd-block'">{% translate "Check-ins cannot exceed bookings." %}</div>
+      </div>
+      <div class="col-12" x-show="rate !== null" x-cloak>
+        <div class="d-flex justify-content-between small mb-1"><span>{% translate "Attendance rate" %}</span>
+          <span><b x-text="rate + '%'"></b> · {% translate "No-show" %}: <b x-text="(b - c).toLocaleString()"></b></span></div>
+        <div class="progress" style="height:.7rem"><div class="progress-bar" :class="invalid ? 'bg-danger' : ''" :style="'width:' + Math.min(rate, 100) + '%'"></div></div>
+      </div>
+      {% field form.notes %}
+    </div>
+    {% if not object %}<div class="alert alert-warning mt-3 mb-0 small"><i class="bi bi-lock me-1"></i>{% translate "Check the numbers carefully: after you submit, only the operations manager can change them." %}</div>{% endif %}
+  </div>
+  <div class="sticky-actions d-grid">
+    <button type="submit" class="btn btn-primary btn-xl" :disabled="invalid"
+            {% if not object %}data-confirm="{% translate 'Submit these numbers? You will not be able to edit them afterwards.' %}"{% endif %}>
+      <i class="bi bi-send me-1 flip-rtl"></i>{% if object %}{% translate "Save changes" %}{% else %}{% translate "Submit numbers" %}{% endif %}</button>
+  </div>
+</form>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+  (function () {
+    var form = document.querySelector("form[x-data]");
+    function refresh() {
+      var p = form.querySelector("[name=project]").value, d = form.querySelector("[name=date]").value;
+      htmx.ajax("GET", "{% url 'operations:show_select' %}?project=" + encodeURIComponent(p) + "&date=" + encodeURIComponent(d), { target: "#show-field", swap: "innerHTML" });
+    }
+    form.querySelector("[name=project]").addEventListener("change", refresh);
+    form.querySelector("[name=date]").addEventListener("change", refresh);
+  })();
+</script>
+{% endblock %}

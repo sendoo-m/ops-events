@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load ops %}
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">{{ page_title }}</h1><p class="page-subtitle">{% translate "Choose the period and scope, preview, then export." %}</p></div>
+</div>
+<form class="filters" method="get">
+  <div class="row g-2 align-items-end">
+    {% for f in form %}<div class="col-6 col-md"><label class="form-label small mb-1" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}</div>{% endfor %}
+    <div class="col-auto"><button class="btn btn-primary"><i class="bi bi-funnel me-1"></i>{% translate "Apply" %}</button></div>
+  </div>
+</form>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body">
+    <div class="kpi-icon tone-success mb-2"><i class="bi bi-file-earmark-excel"></i></div>
+    <h2 class="h6 fw-bold">{% translate "Attendance (Excel)" %}</h2><p class="small text-muted-ops">{% translate "Summary by project + every daily/show report." %}</p>
+    <a class="btn btn-soft w-100" href="{% url 'reports:attendance_xlsx' %}?{{ querystring }}"><i class="bi bi-download me-1"></i>{% translate "Download" %}</a></div></div></div>
+  <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body">
+    <div class="kpi-icon tone-warning mb-2"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+    <h2 class="h6 fw-bold">{% translate "Issues (Excel)" %}</h2><p class="small text-muted-ops">{% if perms.issues.view_visitor_pii %}{% translate "Issues, counts by category and documented visitors." %}{% else %}{% translate "Issues and counts by category (visitor details excluded)." %}{% endif %}</p>
+    <a class="btn btn-soft w-100" href="{% url 'reports:issues_xlsx' %}?{{ querystring }}"><i class="bi bi-download me-1"></i>{% translate "Download" %}</a></div></div></div>
+  <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body">
+    <div class="kpi-icon tone-danger mb-2"><i class="bi bi-file-earmark-pdf"></i></div>
+    <h2 class="h6 fw-bold">{% translate "Summary (PDF)" %}</h2><p class="small text-muted-ops">{% if pdf_available %}{% translate "One-page management summary with your logo." %}{% else %}{% translate "Opens the print view — choose “Save as PDF”." %}{% endif %}</p>
+    <a class="btn btn-soft w-100" href="{% url 'reports:summary_pdf' %}?{{ querystring }}"><i class="bi bi-download me-1"></i>{% translate "Download" %}</a></div></div></div>
+  <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body">
+    <div class="kpi-icon tone-primary mb-2"><i class="bi bi-printer"></i></div>
+    <h2 class="h6 fw-bold">{% translate "Print view" %}</h2><p class="small text-muted-ops">{% translate "Printable summary in the browser." %}</p>
+    <a class="btn btn-soft w-100" target="_blank" href="{% url 'reports:summary_print' %}?{{ querystring }}"><i class="bi bi-box-arrow-up-right me-1"></i>{% translate "Open" %}</a></div></div></div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header d-flex justify-content-between align-items-center">{% translate "WhatsApp summary of today" %}
+    <button type="button" class="btn btn-sm btn-success" data-copy-url="{% url 'reports:daily_text' %}"><i class="bi bi-whatsapp me-1"></i>{% translate "Copy" %}</button></div>
+  <div class="card-body small text-muted-ops">{% translate "Copies a ready-to-paste text with today's bookings and check-ins per project." %}</div>
+</div>
+
+<div class="card table-card">
+  <div class="card-header">{% translate "Preview" %} · {{ filters.date_from|date:"j M Y" }} – {{ filters.date_to|date:"j M Y" }}</div>
+  {% include "reports/_summary_table.html" %}
+</div>
+{% endblock %}

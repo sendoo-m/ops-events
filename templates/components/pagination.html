@@ -1,0 +1,35 @@
+{% if page_obj %}
+<div class="pager-bar">
+  <div>
+    {% blocktranslate with start=page_obj.start_index end=page_obj.end_index total=page_obj.paginator.count %}Showing {{ start }}–{{ end }} of {{ total }}{% endblocktranslate %}
+  </div>
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav aria-label="{% translate 'Pages' %}">
+    <ul class="pagination pagination-sm mb-0"{% if hx %} hx-target="{{ target }}" hx-swap="outerHTML" hx-push-url="true"{% endif %}>
+      <li class="page-item{% if not page_obj.has_previous %} disabled{% endif %}">
+        <a class="page-link" {% if page_obj.has_previous %}href="{% querystring page=page_obj.previous_page_number %}"{% if hx %} hx-get="{% querystring page=page_obj.previous_page_number %}"{% endif %}{% endif %} aria-label="{% translate 'Previous' %}"><i class="bi bi-chevron-left flip-rtl"></i></a>
+      </li>
+      {% for n in page_range %}
+        {% if n == page_obj.paginator.ELLIPSIS %}
+          <li class="page-item disabled"><span class="page-link">…</span></li>
+        {% elif n == page_obj.number %}
+          <li class="page-item active" aria-current="page"><span class="page-link">{{ n }}</span></li>
+        {% else %}
+          <li class="page-item"><a class="page-link" href="{% querystring page=n %}"{% if hx %} hx-get="{% querystring page=n %}"{% endif %}>{{ n }}</a></li>
+        {% endif %}
+      {% endfor %}
+      <li class="page-item{% if not page_obj.has_next %} disabled{% endif %}">
+        <a class="page-link" {% if page_obj.has_next %}href="{% querystring page=page_obj.next_page_number %}"{% if hx %} hx-get="{% querystring page=page_obj.next_page_number %}"{% endif %}{% endif %} aria-label="{% translate 'Next' %}"><i class="bi bi-chevron-right flip-rtl"></i></a>
+      </li>
+    </ul>
+  </nav>
+  {% endif %}
+  {% if hx %}<div class="d-flex align-items-center gap-2">
+    <label class="text-nowrap" for="per-page">{% translate "Per page" %}</label>
+    <select id="per-page" class="form-select form-select-sm" style="width:auto"
+            onchange="var u=new URL(location.href);u.searchParams.set('per_page',this.value);u.searchParams.delete('page');{% if hx %}htmx.ajax('GET',u.pathname+u.search,{target:'{{ target }}',swap:'outerHTML'});history.pushState(null,'',u);{% else %}location.href=u;{% endif %}">
+      {% for n in paginate_choices %}<option value="{{ n }}"{% if page_obj.paginator.per_page == n %} selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+  </div>{% endif %}
+</div>
+{% endif %}
